@@ -1,6 +1,6 @@
 site:
   name: Signals | Kernels
-  site: 'https://beta.signalskernels.com'
+  site: 'https://signalskernels.com'
   base: '/'
   trailingSlash: false
 
