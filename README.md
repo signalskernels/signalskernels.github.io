@@ -9,8 +9,11 @@ npm ci            # install
 npm run dev       # local dev server
 npm run build     # static build into dist/
 npm run preview   # serve the build
-npm run check     # astro check + eslint + prettier
+npm run check     # astro check + eslint + prettier (see note)
 ```
+
+`npm run check` currently fails on known errors in files this cleanup didn't touch
+(`Pricing.astro`, `ImageMetadata` types in three pages, Prettier formatting).
 
 ## Layout
 
