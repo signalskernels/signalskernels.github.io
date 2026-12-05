@@ -92,7 +92,7 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
     )
   }
 
-  <p data-form-status role="status" aria-live="polite" class="mt-4 text-sm text-center hidden"></p>
+  <p data-form-status role="status" aria-live="polite" class="mt-4 text-sm text-center"></p>
 
   {
     description && (
@@ -145,7 +145,7 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
       a.className = 'underline';
       el.append(' You can also email us at ', a, '.');
     }
-    el.classList.remove('hidden', 'text-red-600', 'dark:text-red-400', 'text-green-700', 'dark:text-green-400');
+    el.classList.remove('text-red-600', 'dark:text-red-400', 'text-green-700', 'dark:text-green-400');
     if (kind === 'error') el.classList.add('text-red-600', 'dark:text-red-400');
     if (kind === 'success') el.classList.add('text-green-700', 'dark:text-green-400');
   }
@@ -162,18 +162,32 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
 
     let captcha: Grecaptcha | undefined;
     let widgetId: number | undefined;
+    const showLoadFailure = () =>
+      showStatus(status, 'error', 'The spam check could not load, so the form cannot be sent.', true);
+
+    // api.js can load while recaptcha__en.js is blocked (ad-blockers), leaving the
+    // promise pending forever; tell the user instead of failing silently.
+    const loadTimer = window.setTimeout(() => {
+      if (widgetId === undefined) showLoadFailure();
+    }, 10000);
 
     loadRecaptcha()
       .then((g) => {
         captcha = g;
         widgetId = g.render(box, { sitekey: box.dataset.sitekey ?? '' });
+        status.replaceChildren();
       })
-      .catch(() => showStatus(status, 'error', 'The spam check could not load, so the form cannot be sent.', true));
+      .catch(showLoadFailure)
+      .finally(() => window.clearTimeout(loadTimer));
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      const token = captcha && widgetId !== undefined ? captcha.getResponse(widgetId) : '';
+      if (!captcha || widgetId === undefined) {
+        showLoadFailure();
+        return;
+      }
+      const token = captcha.getResponse(widgetId);
       if (!token) {
         showStatus(status, 'error', 'Please tick "I\'m not a robot" before sending.');
         return;
@@ -192,11 +206,15 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
           form.reset();
           showStatus(status, 'success', "Thanks, your message is on its way. We'll reply by email.");
         } else {
-          const data = (await res.json().catch(() => ({}))) as { errors?: Array<{ message?: string }> };
-          const detail = data.errors
-            ?.map((e) => e.message)
-            .filter(Boolean)
-            .join(' ');
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+            errors?: Array<{ message?: string }>;
+          };
+          const detail =
+            data.errors
+              ?.map((e) => e.message)
+              .filter(Boolean)
+              .join(' ') || data.error;
           showStatus(status, 'error', detail || 'Sorry, your message could not be sent.', true);
         }
       } catch {
@@ -207,8 +225,12 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
           true
         );
       } finally {
-        captcha?.reset(widgetId);
-        if (submit) submit.disabled = false;
+        captcha.reset(widgetId);
+        if (submit) {
+          submit.disabled = false;
+          // Disabling the focused button drops focus to <body>; give keyboard users their place back.
+          submit.focus();
+        }
       }
     });
   }
