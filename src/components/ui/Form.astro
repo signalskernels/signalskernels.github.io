@@ -3,13 +3,18 @@ import type { Form as Props } from '~/types';
 import Button from '~/components/ui/Button.astro';
 
 const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+
+// Formspree form "signalskernels.com contact" -> contact@signalskernels.com.
+// Spam: Formshield + custom reCAPTCHA v2 (secret key lives in Formspree only)
+// + the _gotcha honeypot; submissions are restricted to signalskernels.com.
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgyrnbg';
+const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
 ---
 
-<form action="https://formkeep.com/f/6769ecdfb9d9" accept-charset="UTF-8" enctype="multipart/form-data" method="POST">
-  <input type="hidden" name="utf8" value="✓" />
-  <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
-    <label for="website">Website</label>
-    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+<form action={FORMSPREE_ENDPOINT} method="POST" accept-charset="UTF-8" data-contact-form>
+  <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
+    <label for="_gotcha">Leave this field empty</label>
+    <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
   </div>
   {
     inputs &&
@@ -28,6 +33,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
                 id={name}
                 autocomplete={autocomplete}
                 placeholder={placeholder}
+                required
                 class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black"
               />
             </div>
@@ -46,6 +52,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
           name={textarea.name ? textarea.name : 'message'}
           rows={textarea.rows ? textarea.rows : 4}
           placeholder={textarea.placeholder}
+          required
           class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black"
         />
       </div>
@@ -60,6 +67,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
             id="disclaimer"
             name="disclaimer"
             type="checkbox"
+            required
             class="cursor-pointer mt-1 py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black"
           />
         </div>
@@ -72,15 +80,19 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
     )
   }
 
+  <div class="mt-6 flex justify-center min-h-[78px]" data-recaptcha data-sitekey={RECAPTCHA_SITE_KEY}></div>
+
   {
     button && (
-      <div class="mt-10 grid">
+      <div class="mt-6 grid">
         <Button variant="primary" type="submit">
           {button}
         </Button>
       </div>
     )
   }
+
+  <p data-form-status role="status" aria-live="polite" class="mt-4 text-sm text-center hidden"></p>
 
   {
     description && (
@@ -90,3 +102,116 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
     )
   }
 </form>
+
+<script>
+  type Grecaptcha = {
+    render(el: HTMLElement, opts: { sitekey: string }): number;
+    getResponse(id?: number): string;
+    reset(id?: number): void;
+  };
+  type RecaptchaWindow = Window & { grecaptcha?: Grecaptcha; onContactRecaptchaLoad?: () => void };
+  const w = window as RecaptchaWindow;
+
+  // Assembled at runtime so the address is not sitting in the HTML or JS for scrapers.
+  const EMAIL = ['contact', 'signalskernels.com'].join('@');
+
+  let apiLoading: Promise<Grecaptcha> | undefined;
+
+  // Explicit render: ClientRouter swaps pages without a reload, so the widget
+  // is rendered on every astro:page-load instead of relying on api.js auto-render.
+  function loadRecaptcha(): Promise<Grecaptcha> {
+    if (typeof w.grecaptcha?.render === 'function') return Promise.resolve(w.grecaptcha);
+    apiLoading ??= new Promise<Grecaptcha>((resolve, reject) => {
+      w.onContactRecaptchaLoad = () => resolve(w.grecaptcha as Grecaptcha);
+      const s = document.createElement('script');
+      s.src = 'https://www.google.com/recaptcha/api.js?onload=onContactRecaptchaLoad&render=explicit';
+      s.async = true;
+      s.defer = true;
+      s.onerror = () => {
+        apiLoading = undefined;
+        reject(new Error('reCAPTCHA failed to load'));
+      };
+      document.head.appendChild(s);
+    });
+    return apiLoading;
+  }
+
+  function showStatus(el: HTMLElement, kind: 'info' | 'success' | 'error', text: string, withEmail = false) {
+    el.replaceChildren(text);
+    if (withEmail) {
+      const a = document.createElement('a');
+      a.href = `mailto:${EMAIL}`;
+      a.textContent = EMAIL;
+      a.className = 'underline';
+      el.append(' You can also email us at ', a, '.');
+    }
+    el.classList.remove('hidden', 'text-red-600', 'dark:text-red-400', 'text-green-700', 'dark:text-green-400');
+    if (kind === 'error') el.classList.add('text-red-600', 'dark:text-red-400');
+    if (kind === 'success') el.classList.add('text-green-700', 'dark:text-green-400');
+  }
+
+  function init() {
+    const form = document.querySelector<HTMLFormElement>('form[data-contact-form]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+
+    const box = form.querySelector<HTMLElement>('[data-recaptcha]');
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!box || !status) return;
+
+    let captcha: Grecaptcha | undefined;
+    let widgetId: number | undefined;
+
+    loadRecaptcha()
+      .then((g) => {
+        captcha = g;
+        widgetId = g.render(box, { sitekey: box.dataset.sitekey ?? '' });
+      })
+      .catch(() => showStatus(status, 'error', 'The spam check could not load, so the form cannot be sent.', true));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const token = captcha && widgetId !== undefined ? captcha.getResponse(widgetId) : '';
+      if (!token) {
+        showStatus(status, 'error', 'Please tick "I\'m not a robot" before sending.');
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      showStatus(status, 'info', 'Sending…');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          showStatus(status, 'success', "Thanks, your message is on its way. We'll reply by email.");
+        } else {
+          const data = (await res.json().catch(() => ({}))) as { errors?: Array<{ message?: string }> };
+          const detail = data.errors
+            ?.map((e) => e.message)
+            .filter(Boolean)
+            .join(' ');
+          showStatus(status, 'error', detail || 'Sorry, your message could not be sent.', true);
+        }
+      } catch {
+        showStatus(
+          status,
+          'error',
+          'Sorry, your message could not be sent. Check your connection and try again.',
+          true
+        );
+      } finally {
+        captcha?.reset(widgetId);
+        if (submit) submit.disabled = false;
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

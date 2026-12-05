@@ -12,7 +12,11 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Contact" title="Get in Touch" subtitle="Have a project in mind or want to learn more about what we build? Drop us a line — we'd love to hear about the problem you're solving." />
+  <HeroText
+    tagline="Contact"
+    title="Get in Touch"
+    subtitle="Have a project in mind or want to learn more about what we build? Drop us a line — we'd love to hear about the problem you're solving."
+  />
 
   <ContactUs
     id="form"
@@ -53,12 +57,14 @@ const metadata = {
     items={[
       {
         title: 'Email',
-        description: 'Contact us through our website form above',
+        description:
+          'Use the form above, or email <a data-email href="#form" class="text-blue-600 dark:text-blue-400 hover:underline">contact [at] signalskernels [dot] com</a>',
         icon: 'tabler:mail',
       },
       {
         title: 'LinkedIn',
-        description: '<a href="https://www.linkedin.com/company/signals-kernels" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">linkedin.com/company/signals-kernels</a>',
+        description:
+          '<a href="https://www.linkedin.com/company/signals-kernels" class="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener">linkedin.com/company/signals-kernels</a>',
         icon: 'tabler:brand-linkedin',
       },
       {
@@ -69,3 +75,14 @@ const metadata = {
     ]}
   />
 </Layout>
+
+<script>
+  // Build the address in the browser so it is never in the page source for scrapers.
+  document.addEventListener('astro:page-load', () => {
+    const email = ['contact', 'signalskernels.com'].join('@');
+    document.querySelectorAll<HTMLAnchorElement>('a[data-email]').forEach((a) => {
+      a.href = `mailto:${email}`;
+      a.textContent = email;
+    });
+  });
+</script>
