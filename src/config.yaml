@@ -57,10 +57,5 @@ apps:
     isRelatedPostsEnabled: false
     relatedPostsCount: 4
 
-analytics:
-  vendors:
-    googleAnalytics:
-      id: 'G-3WFMPQL8Z8'
-
 ui:
   theme: 'system'
