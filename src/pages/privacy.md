@@ -5,11 +5,11 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 **Effective date:** 10 December 2026
 
-This policy covers the signalskernels.com website, published by **Signals Kernels AI LLC** (Chicago, Illinois, USA), referred to here as "we" or "us". Our apps have their own policies: [Zanydo](/zanydo-privacy), [Lahu Qalb](/lahu-qalb-privacy), [Keepem](/keepem-app-privacy) and [Nucleus Islam](/nucleus-islam-privacy).
+This policy covers the signalskernels.com website and, in section 7, data from businesses that connect WhatsApp to our products. The website is published by **Signals Kernels AI LLC** (Chicago, Illinois, USA), referred to here as "we" or "us". Our apps have their own policies: [Zanydo](/zanydo-privacy), [Lahu Qalb](/lahu-qalb-privacy), [Keepem](/keepem-app-privacy) and [Nucleus Islam](/nucleus-islam-privacy).
 
 ## 1. The short version
 
-- You can browse this site without giving us your name or contact details. There are no accounts.
+- You can browse this site without giving us your name or contact details. There are no accounts for this website.
 - We do not use analytics or advertising cookies or scripts. We see only aggregated traffic statistics from Cloudflare.
 - If you send us a message, we get what you type in the contact form and use it only to reply to you and follow up on your enquiry.
 - We do not sell your information or use it for advertising.
@@ -34,13 +34,14 @@ We do not use your information for advertising or sell it to anyone.
 
 These providers process data on our behalf, under their own privacy policies:
 
-| Provider                                                                                                 | Purpose                                        |
-| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| [Google reCAPTCHA](https://policies.google.com/privacy)                                                  | Spam protection on the contact form            |
-| [Formspree](https://formspree.io/legal/privacy-policy/)                                                  | Contact form processing                        |
-| [Zoho Mail](https://www.zoho.com/privacy.html)                                                           | Email                                          |
-| [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) | Website hosting                                |
-| [Cloudflare](https://www.cloudflare.com/privacypolicy/)                                                  | Content delivery, security, traffic statistics |
+| Provider                                                                                                 | Purpose                                                                            |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Google reCAPTCHA](https://policies.google.com/privacy)                                                  | Spam protection on the contact form                                                |
+| [Formspree](https://formspree.io/legal/privacy-policy/)                                                  | Contact form processing                                                            |
+| [Zoho Mail](https://www.zoho.com/privacy.html)                                                           | Email                                                                              |
+| [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) | Website hosting                                                                    |
+| [Cloudflare](https://www.cloudflare.com/privacypolicy/)                                                  | Content delivery, security, traffic statistics                                     |
+| [Meta Platforms (WhatsApp Business Platform)](https://www.whatsapp.com/legal/business-policy/)           | Carries messages between your customers and the business when you connect WhatsApp |
 
 We may also disclose information if the law requires it.
 
@@ -56,7 +57,7 @@ We keep messages and related correspondence for as long as we need them to respo
 
 This section applies to businesses that connect a WhatsApp Business Account to our products, such as JADEER AI, or sign in with Facebook Login.
 
-**What we receive from Meta.** When a business connects, we receive its business name, WhatsApp Business Account ID, phone number(s), message templates, the messages sent and received through our products, and the access token Meta issues.
+**What we receive from Meta.** When a business connects, we receive its business name, WhatsApp Business Account ID, phone number(s), message templates, the messages sent and received through our products, and the access token Meta issues, and, where you provide it, your app secret (stored encrypted).
 
 **Why.** We use this only to send and receive WhatsApp messages and manage templates on that business's behalf inside our products. We do not sell this data or use it for advertising.
 

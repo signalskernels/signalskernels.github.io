@@ -3,7 +3,7 @@ title: 'Data Deletion Instructions'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: December 10, 2026
+_Last updated_: 10 December 2026
 
 This page applies to businesses and people who connected a WhatsApp Business Account or used Facebook Login with products of **Signals Kernels AI LLC**, including JADEER AI.
 
@@ -18,6 +18,7 @@ Email **[contact@signalskernels.com](mailto:contact@signalskernels.com?subject=D
 - Access tokens.
 - Message templates.
 - The message content we store.
+- Orders placed through WhatsApp.
 
 ## Timeline
 
@@ -27,7 +28,10 @@ We confirm the request and complete the deletion within **30 days**.
 
 You can also remove our access at any time:
 
+- **JADEER AI settings:** Disconnecting the number in your JADEER AI settings deletes the access token and account IDs right away. Messages and orders stay until you ask us to delete them.
 - **Meta Business Suite:** Settings → Integrations → Connected apps → remove "Signals Kernels".
-- **Facebook:** Settings → Apps and websites → remove "Signals Kernels".
+- **Facebook:** Settings → Business integrations → remove "Signals Kernels". For older connections, look under Settings → Apps and websites instead.
+
+Removing the app in Meta stops new access, but our stored data is deleted only by the request described above.
 
 For how we handle this data, see our [Privacy Policy](/privacy).
