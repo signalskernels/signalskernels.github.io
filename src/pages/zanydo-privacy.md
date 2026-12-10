@@ -3,7 +3,7 @@ title: 'Privacy Policy — Zanydo'
 layout: '~/layouts/PrivacyLayout.astro'
 ---
 
-**Effective date:** 5 October 2026
+**Effective date:** 10 December 2026
 
 Zanydo is an English learning game for children aged 4–9, published by
 **Signals Kernels AI LLC**. Your child's pictures, drawings and game progress
@@ -173,6 +173,6 @@ behaviour takes effect.
 
 **Signals Kernels AI LLC**
 
-Email: [contact@signalskernels.com](mailto:contact@signalskernels.com)
+Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)
 
 Public policy: [signalskernels.com/zanydo-privacy/](https://signalskernels.com/zanydo-privacy/)

@@ -67,7 +67,7 @@ To ask for deletion, see [Data Deletion Instructions](/data-deletion).
 
 ## 8. Your rights
 
-You can ask us to access, correct or delete the personal information we hold about you by emailing [contact@signalskernels.com](mailto:contact@signalskernels.com). For WhatsApp and Meta data, see [Data Deletion Instructions](/data-deletion). Depending on where you live, you may have other rights under local law, such as those under the GDPR or the California Consumer Privacy Act. We will respond within 30 days.
+You can ask us to access, correct or delete the personal information we hold about you through our [contact form](https://signalskernels.com/contact/). For WhatsApp and Meta data, see [Data Deletion Instructions](/data-deletion). Depending on where you live, you may have other rights under local law, such as those under the GDPR or the California Consumer Privacy Act. We will respond within 30 days.
 
 ## 9. Children
 
@@ -79,4 +79,4 @@ If we change this policy, we will update the effective date above.
 
 ## 11. Contact
 
-Signals Kernels AI LLC, Chicago, Illinois, USA. Email: [contact@signalskernels.com](mailto:contact@signalskernels.com)
+Signals Kernels AI LLC, Chicago, Illinois, USA. Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)

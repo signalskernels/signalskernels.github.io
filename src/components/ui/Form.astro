@@ -112,9 +112,6 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
   type RecaptchaWindow = Window & { grecaptcha?: Grecaptcha; onContactRecaptchaLoad?: () => void };
   const w = window as RecaptchaWindow;
 
-  // Assembled at runtime so the address is not sitting in the HTML or JS for scrapers.
-  const EMAIL = ['contact', 'signalskernels.com'].join('@');
-
   let apiLoading: Promise<Grecaptcha> | undefined;
 
   // Explicit render: ClientRouter swaps pages without a reload, so the widget
@@ -136,14 +133,20 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
     return apiLoading;
   }
 
-  function showStatus(el: HTMLElement, kind: 'info' | 'success' | 'error', text: string, withEmail = false) {
+  function showStatus(el: HTMLElement, kind: 'info' | 'success' | 'error', text: string, withLinkedIn = false) {
     el.replaceChildren(text);
-    if (withEmail) {
+    if (withLinkedIn) {
       const a = document.createElement('a');
-      a.href = `mailto:${EMAIL}`;
-      a.textContent = EMAIL;
+      a.href = 'https://www.linkedin.com/company/signals-kernels';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'LinkedIn';
       a.className = 'underline';
-      el.append(' You can also email us at ', a, '.');
+      const hint = document.createElement('span');
+      hint.className = 'sr-only';
+      hint.textContent = ' (opens in a new tab)';
+      a.append(hint);
+      el.append(/[.!?]$/.test(text.trimEnd()) ? ' ' : '. ', 'Or message us on ', a, '.');
     }
     el.classList.remove('text-red-600', 'dark:text-red-400', 'text-green-700', 'dark:text-green-400');
     if (kind === 'error') el.classList.add('text-red-600', 'dark:text-red-400');
@@ -163,7 +166,7 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
     let captcha: Grecaptcha | undefined;
     let widgetId: number | undefined;
     const showLoadFailure = () =>
-      showStatus(status, 'error', 'The spam check could not load, so the form cannot be sent.', true);
+      showStatus(status, 'error', 'The spam check could not load, so the form cannot be sent. Turn off any ad blocker for this page and reload.', true);
 
     // api.js can load while recaptcha__en.js is blocked (ad-blockers), leaving the
     // promise pending forever; tell the user instead of failing silently.
@@ -215,7 +218,7 @@ const RECAPTCHA_SITE_KEY = '6Le20j8uAAAAAGW6s6eI-68f-OJMrNjv2fI2-zee';
               ?.map((e) => e.message)
               .filter(Boolean)
               .join(' ') || data.error;
-          showStatus(status, 'error', detail || 'Sorry, your message could not be sent.', true);
+          showStatus(status, 'error', detail || 'Sorry, your message could not be sent. Please try again.', true);
         }
       } catch {
         showStatus(

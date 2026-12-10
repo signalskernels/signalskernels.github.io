@@ -3,7 +3,7 @@ title: 'Nucleus Islam App Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: August 22, 2026
+_Last updated_: December 10, 2026
 
 This Privacy Policy describes how the **Nucleus Islam** mobile application ("the App," "we," "us," "our") handles information. Nucleus Islam is published by **Signals Kernels AI LLC** ("the Company") and delivers Islamic education and mentorship content taught by its instructor.
 
@@ -102,7 +102,7 @@ We may update this Privacy Policy from time to time. Material changes will be an
 If you have questions about this Privacy Policy or about how Nucleus Islam handles your data, contact:
 
 - **Signals Kernels AI LLC**
-- Email: [support@signalskernels.com](mailto:support@signalskernels.com)
+- Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)
 - Website: [https://signalskernels.com](https://signalskernels.com)
 
 For Google Play listing purposes, the canonical URL of this policy is `https://signalskernels.com/nucleus-islam-privacy/`.

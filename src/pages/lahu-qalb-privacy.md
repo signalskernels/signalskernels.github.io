@@ -3,7 +3,7 @@ title: 'Lahu Qalb (له قلب) Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: November 8, 2026
+_Last updated_: December 10, 2026
 
 This Privacy Policy describes how the **Lahu Qalb** (له قلب) mobile application ("Lahu Qalb," "the App," "we," "us," "our") handles information. Lahu Qalb is published by **Signals Kernels AI LLC** ("the Company").
 
@@ -72,7 +72,7 @@ If the App's handling of information ever changes, we will update this policy an
 If you have questions about this Privacy Policy, contact:
 
 - **Signals Kernels AI LLC**
-- Email: [support@signalskernels.com](mailto:support@signalskernels.com)
+- Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)
 - Website: [https://signalskernels.com](https://signalskernels.com)
 
 For Google Play listing purposes, the canonical URL of this policy is `https://signalskernels.com/lahu-qalb-privacy/`.
