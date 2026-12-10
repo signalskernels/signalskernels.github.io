@@ -1,0 +1,55 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+const stats = [
+  { n: '13', l: 'AI Products & Agents' },
+  { n: '35+', l: 'Systems Integrated' },
+  { n: '570+', l: 'API Endpoints' },
+  { n: '4', l: 'Real-Time Voice Engines' },
+  { n: '3 + 1', l: 'Arabic Dialects + English' },
+];
+
+const channels = [
+  { n: '4', t: 'Voice → Voice', d: 'Phone lines, messaging-app calls, voice in the browser, voice in the app' },
+  { n: '3', t: 'Voice → Text', d: 'Messaging-app voice notes, spoken feedback, spoken questions to your data' },
+  { n: '4', t: 'Text → Text', d: 'Messaging-app chat, web chat, in-app chat, review and comment replies' },
+  { n: '4', t: 'Mobile Apps', d: 'Owner app, counter terminal, business app, white-label ordering app' },
+  { n: '3', t: 'Websites', d: 'Plus 140+ web screens for guests, owners and teams' },
+  { n: '3', t: 'Ways to Start', d: 'Scan a QR code, tap an NFC card, or open a widget on any website' },
+];
+---
+
+<section aria-labelledby="hood-title" class="border-y border-[#1e293b] motion-safe:animate-fade">
+  <Eyebrow as="h2" class="pt-12"><span id="hood-title">Under the Hood</span></Eyebrow>
+  <div class="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-0 gap-y-8 px-6 pb-5 pt-7 sm:grid-cols-3 lg:grid-cols-5">
+    {
+      stats.map((s) => (
+        <div class="px-3 text-center max-sm:last:col-span-2 lg:border-s lg:border-[#1e293b] lg:first:border-s-0">
+          <div class="text-[44px] font-bold leading-tight tracking-[-0.05em] text-white">{s.n}</div>
+          <div class="mt-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-slate-400">{s.l}</div>
+        </div>
+      ))
+    }
+  </div>
+  <p class="m-0 px-6 pb-1.5 text-center text-[15px] leading-[1.6] text-[rgba(229,236,246,0.66)]">
+    Connected to 6 POS, ERP &amp; business systems · 8 phone-line &amp; messaging services · 5 AI model providers · 9
+    live data feeds · 2 review platforms · 2 payment gateways · 4 security &amp; monitoring services
+  </p>
+  <div class="mx-auto mt-9 max-w-[1280px] px-6">
+    <Eyebrow as="h3">Every Way In</Eyebrow>
+    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {
+        channels.map((c) => (
+          <div class="rounded-lg border border-[#1e293b] px-[18px] pb-4 pt-[18px]">
+            <div class="flex items-baseline gap-2.5">
+              <span class="text-[32px] font-bold tracking-[-0.05em] text-white">{c.n}</span>
+              <span class="text-[15px] font-semibold text-[#e5ecf6]">{c.t}</span>
+            </div>
+            <div class="mt-2 text-[13px] leading-normal text-slate-400">{c.d}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <p class="m-0 px-6 pb-11 pt-7 text-center text-sm leading-[1.6] text-slate-400">250+ data tables · founded 2023</p>
+</section>

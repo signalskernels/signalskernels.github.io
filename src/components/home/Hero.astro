@@ -1,0 +1,203 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section id="home-hero" aria-label="Intro" class="relative flex min-h-[720px] items-center overflow-hidden">
+  <!-- Scene layer. Dimmed on small and mid widths so the copy stays legible over it. -->
+  <div class="pointer-events-none absolute inset-0 max-md:opacity-50 md:max-lg:translate-x-[25%] md:max-lg:opacity-40">
+    <!-- Fallback and first paint: pure CSS glow, swapped out once the kernel runs -->
+    <div
+      data-hero-fallback
+      class="absolute inset-0 opacity-100 transition-opacity duration-700"
+      style="background: radial-gradient(ellipse 38% 52% at 70% 50%, rgba(229,236,246,0.30) 0%, rgba(191,219,254,0.10) 38%, transparent 72%);"
+    >
+    </div>
+
+    <!-- three.js canvas, mounted by the script below only when it can run -->
+    <div data-hero-stage class="absolute inset-0 hidden opacity-0 transition-opacity duration-700 md:block">
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(circle at 70% 50%, rgba(255,255,255,0.08), transparent 45%);"
+      >
+      </div>
+      <canvas data-hero-canvas aria-hidden="true" class="absolute inset-0 block h-full w-full"></canvas>
+    </div>
+  </div>
+
+  <div class="pointer-events-none relative mx-auto w-full max-w-[1280px] px-6 py-24">
+    <div class="pointer-events-auto max-w-[600px]">
+      <p class="m-0 mb-5 text-sm font-bold uppercase tracking-[0.12em] text-[#bfdbfe]">Applied AI · Built to Own</p>
+      <h1 class="m-0 text-[clamp(44px,6vw,72px)] font-bold leading-none tracking-[-0.05em] text-[#e5ecf6]">
+        From Raw Signals to the <span class="text-white">Beating Heart</span> of Intelligence
+      </h1>
+      <p class="m-0 mt-6 text-xl leading-[1.55] text-[rgba(229,236,246,0.66)]">
+        We turn messy data, voices and messages into AI that acts. Two product families run on it today: JADEER AI for
+        restaurants and hospitality, and one11 for any front line.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a
+          href="#products"
+          class="inline-flex items-center gap-1.5 rounded-full bg-white px-[26px] py-3.5 font-semibold text-black hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdbfe]"
+        >
+          See Our Products <Icon name="tabler:arrow-right" class="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+        </a>
+        <a
+          href="#contact"
+          class="rounded-full border border-white/60 px-[26px] py-3.5 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdbfe]"
+        >
+          Talk to Our Team
+        </a>
+      </div>
+    </div>
+  </div>
+  <p data-hero-hint hidden aria-hidden="true" class="absolute bottom-5 end-6 m-0 text-xs text-slate-400">
+    Move your pointer: signals flow into the kernel
+  </p>
+</section>
+
+<script>
+  import type { HeroKernelHandle } from './hero-kernel';
+
+  let teardown: (() => void) | undefined;
+
+  const init = () => {
+    const section = document.getElementById('home-hero');
+    if (!section || section.dataset.heroInit === '1') return;
+    const stage = section.querySelector<HTMLElement>('[data-hero-stage]');
+    const fallback = section.querySelector<HTMLElement>('[data-hero-fallback]');
+    const hint = section.querySelector<HTMLElement>('[data-hero-hint]');
+    let canvas = section.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+    if (!stage || !canvas) return;
+    section.dataset.heroInit = '1';
+
+    const mqWide = window.matchMedia('(min-width: 768px)');
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let handle: HeroKernelHandle | undefined;
+    let started = false;
+    let disposed = false;
+    let broken = false; // WebGL missing or context lost: stay on the glow
+    let visible = true;
+    let webgl: boolean | undefined;
+
+    const hasWebgl = () => {
+      if (webgl !== undefined) return webgl;
+      try {
+        const probe = document.createElement('canvas');
+        const gl = (probe.getContext('webgl2') || probe.getContext('webgl')) as WebGLRenderingContext | null;
+        webgl = !!gl;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch {
+        webgl = false;
+      }
+      return webgl;
+    };
+    const enabled = () => !broken && !mqMotion.matches && mqWide.matches && hasWebgl();
+
+    const showFallback = () => {
+      fallback?.classList.replace('opacity-0', 'opacity-100');
+      stage.classList.replace('opacity-100', 'opacity-0');
+      if (hint) hint.hidden = true;
+    };
+    const showStage = () => {
+      stage.classList.replace('opacity-0', 'opacity-100');
+      fallback?.classList.replace('opacity-100', 'opacity-0');
+      if (hint) hint.hidden = false;
+    };
+
+    const onLost = (e: Event) => {
+      if (e.target !== canvas) return;
+      e.preventDefault();
+      broken = true;
+      stop();
+    };
+
+    // Bumped on every stop/start, so a start still awaiting the chunk after a stop + restart never mounts a second kernel.
+    let gen = 0;
+
+    // Stop the kernel (if any) and show the glow again.
+    const stop = () => {
+      started = false;
+      gen++;
+      canvas?.removeEventListener('webglcontextlost', onLost);
+      handle?.dispose();
+      handle = undefined;
+      showFallback();
+    };
+
+    const start = async () => {
+      if (started || disposed || !enabled()) return;
+      started = true;
+      const my = ++gen;
+      try {
+        const { mountKernel } = await import('./hero-kernel');
+        // The page may have been swapped out, or the viewport changed, while the chunk loaded.
+        if (my !== gen || disposed || !started || !section.isConnected || !enabled()) return;
+        // A disposed renderer leaves its canvas with a lost context, so mount on a fresh one.
+        const fresh = canvas!.cloneNode(false) as HTMLCanvasElement;
+        canvas!.replaceWith(fresh);
+        canvas = fresh;
+        canvas.addEventListener('webglcontextlost', onLost);
+        const h = await mountKernel(canvas, section);
+        if (my !== gen || disposed || !started || !section.isConnected || !enabled()) {
+          h.dispose();
+          return;
+        }
+        handle = h;
+        handle.setVisible(visible && !document.hidden);
+        showStage();
+      } catch {
+        started = false;
+        broken = true;
+        showFallback();
+      }
+    };
+
+    const whenIdle = () => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 3000 });
+      else setTimeout(() => void start(), 1200);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started && enabled()) whenIdle();
+        handle?.setVisible(visible && !document.hidden);
+      },
+      { threshold: 0 }
+    );
+    io.observe(section);
+
+    const onVisibility = () => handle?.setVisible(visible && !document.hidden);
+    const onMedia = () => {
+      if (!enabled()) {
+        if (started) stop();
+      } else if (!started && visible) {
+        whenIdle();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    mqWide.addEventListener('change', onMedia);
+    mqMotion.addEventListener('change', onMedia);
+
+    teardown = () => {
+      disposed = true;
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      mqWide.removeEventListener('change', onMedia);
+      mqMotion.removeEventListener('change', onMedia);
+      stop();
+      delete section.dataset.heroInit;
+      teardown = undefined;
+    };
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => teardown?.());
+  window.addEventListener('pagehide', (e) => {
+    if (!e.persisted) teardown?.();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && !teardown) init();
+  });
+</script>
