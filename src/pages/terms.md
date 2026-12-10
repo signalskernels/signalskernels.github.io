@@ -3,7 +3,7 @@ title: 'Terms of Use'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-**Effective date:** 5 December 2026
+**Effective date:** 10 December 2026
 
 These terms apply to the signalskernels.com website, published by **Signals Kernels AI LLC** (Chicago, Illinois, USA), referred to here as "we" or "us". By using the site, you agree to them. If you do not agree, please do not use the site.
 
@@ -51,4 +51,4 @@ If we change these terms, we will update the effective date above. Using the sit
 
 ## 10. Contact
 
-Signals Kernels AI LLC, Chicago, Illinois, USA. Email: [contact@signalskernels.com](mailto:contact@signalskernels.com)
+Signals Kernels AI LLC, Chicago, Illinois, USA. Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)

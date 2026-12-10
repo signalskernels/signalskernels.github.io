@@ -3,13 +3,13 @@ title: 'Delete Your Nucleus Islam Account'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: August 22, 2026
+_Last updated_: December 10, 2026
 
 You can have your **Nucleus Islam** account and all data associated with it permanently deleted at any time.
 
 ## How to request deletion
 
-Email **[support@signalskernels.com](mailto:support@signalskernels.com?subject=Delete%20my%20Nucleus%20Islam%20account)** from the email address the account was created with, with the subject line "Delete my Nucleus Islam account." Writing from the account's own address is how we verify the request; no other proof is needed.
+Send the request through our [contact form](https://signalskernels.com/contact/) and enter the email address the account was created with, with the message "Delete my Nucleus Islam account." Matching the account's own address is how we verify the request; no other proof is needed.
 
 ## What is deleted
 

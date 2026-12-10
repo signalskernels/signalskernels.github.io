@@ -3,7 +3,7 @@ title: 'KEEPEM App Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: August 16, 2026
+_Last updated_: December 10, 2026
 
 This Privacy Policy describes how the **KEEPEM** mobile application ("KEEPEM," "the App," "we," "us," "our") handles information. KEEPEM is published by **Signals Kernels AI LLC** ("the Company").
 
@@ -140,7 +140,7 @@ We may update this Privacy Policy from time to time. Material changes will be an
 If you have questions about this Privacy Policy or about how KEEPEM handles your data, contact:
 
 - **Signals Kernels AI LLC**
-- Email: [support@signalskernels.com](mailto:support@signalskernels.com)
+- Contact form: [signalskernels.com/contact](https://signalskernels.com/contact/)
 - Website: [https://signalskernels.com](https://signalskernels.com)
 
 For App Store / Google Play listing purposes, the canonical URL of this policy is `https://signalskernels.com/keepem-app-privacy/`.

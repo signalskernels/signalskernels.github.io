@@ -9,7 +9,7 @@ This page applies to businesses and people who connected a WhatsApp Business Acc
 
 ## How to request deletion
 
-Email **[contact@signalskernels.com](mailto:contact@signalskernels.com?subject=Data%20deletion%20request)** with the business name and the WhatsApp phone number or account concerned.
+Send the request through our [contact form](https://signalskernels.com/contact/) with the business name, the WhatsApp phone number or account concerned, and the email address we should reply to.
 
 ## What is deleted
 
