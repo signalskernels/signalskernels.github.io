@@ -25,7 +25,7 @@ const { language, textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang={language} dir={textDirection} class="dark 2xl:text-[20px]" style="color-scheme: dark">
   <head>
     <CommonMeta />
     <Favicons />
@@ -42,5 +42,9 @@ const { language, textDirection } = I18N;
     <slot />
 
     <BasicScripts />
+    <script>
+      // Tiny controller: loads three.js lazily, and only when a kernel scene is on the page.
+      import '~/components/kernel/kernel-controller';
+    </script>
   </body>
 </html>

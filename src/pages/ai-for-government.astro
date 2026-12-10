@@ -1,4 +1,6 @@
 ---
+import { Icon } from 'astro-icon/components';
+import KernelScene from '~/components/kernel/KernelScene.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
@@ -7,11 +9,6 @@ import Steps from '~/components/widgets/Steps.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import govHero from '~/assets/images/gov-hero.png';
-import govDashboard from '~/assets/images/gov-dashboard.png';
-import govCity from '~/assets/images/gov-city.png';
-import govDeployment from '~/assets/images/step-gov-deploy-alt.png';
-import Image from '~/components/common/Image.astro';
 
 const metadata = {
   title: 'AI for Government — Sovereign AI for Operational Efficiency',
@@ -22,19 +19,16 @@ const metadata = {
   <!-- Hero Widget ******************* -->
 
   <Hero
-    tagline="AI for Government"
+    tagline='<a href="/custom-builds" class="underline underline-offset-4 hover:text-white">Custom Builds</a> / AI for Government'
     title="Operational Efficiency & Service Delivery via Applied AI"
     subtitle="We don't rent you software — we build you an asset. Our sovereign AI solutions modernize agency workflows, reduce backlogs, and improve public perception through measurable results. Backed by US-standard engineering with native MENA expertise, we deploy AI that is secure, compliant, and culturally fluent."
     actions={[
       { variant: 'primary', text: 'Request a Briefing', href: '/contact', icon: 'tabler:mail' },
       { text: 'Explore Capabilities', href: '#pillars' },
     ]}
-    image={{
-      src: govHero,
-      alt: 'Abstract digital government architecture',
-      class: 'mx-auto rounded-md w-full melting-hero-image',
-    }}
-  />
+  >
+    <KernelScene slot="bg" preset="government" />
+  </Hero>
 
   <!-- Features Widget: Four Pillars *************** -->
 
@@ -99,20 +93,17 @@ const metadata = {
           'NLP engines monitor citizen feedback on government apps and social channels, detecting spikes in complaints (e.g., "OTP not arriving") for rapid technical resolution before issues escalate.',
       },
     ]}
-    image={{
-      src: govDashboard,
-      alt: 'Futuristic AI data analytics dashboard',
-    }}
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
         Measurable Impact, Real-World Results
       </h3>
-      From land registration to procurement optimization, our use cases are designed for immediate operational value across MENA government agencies.
+      From land registration to procurement optimization, our use cases are designed for immediate operational value across
+      MENA government agencies.
     </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gray-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[#0b0f17] border-y border-slate-800"></div>
     </Fragment>
   </Content>
 
@@ -142,20 +133,14 @@ const metadata = {
           'A semantic engine trained on the official gazette retrieves previous regulations to flag contradictions when drafting new amendments, ensuring legal certainty.',
       },
     ]}
-    image={{
-      src: govCity,
-      alt: 'Smart city digital twin infrastructure',
-    }}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        Smarter City Operations
-      </h3>
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Smarter City Operations</h3>
       Infrastructure intelligence that prevents problems before they happen — from road maintenance to legal drafting.
     </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gray-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[#0b0f17] border-y border-slate-800"></div>
     </Fragment>
   </Content>
 
@@ -167,7 +152,7 @@ const metadata = {
       {
         title: 'Step 1: <span class="font-medium">Assess & Align</span>',
         description:
-          'We map your agency\'s workflows, data landscape, and national digital transformation goals. We identify high-impact areas where AI delivers immediate operational efficiency.',
+          "We map your agency's workflows, data landscape, and national digital transformation goals. We identify high-impact areas where AI delivers immediate operational efficiency.",
         icon: 'tabler:clipboard-check',
       },
       {
@@ -189,16 +174,7 @@ const metadata = {
         icon: 'tabler:certificate',
       },
     ]}
-    ]}
-  >
-    <Fragment slot="image">
-      <Image
-        src={govDeployment}
-        alt="Secure data integration and digital transformation process"
-        class="w-full rounded-md shadow-lg bg-gray-400 dark:bg-slate-700"
-      />
-    </Fragment>
-  </Steps>
+  />
 
   <!-- Features2 Widget: Compliance & Security ************** -->
 
@@ -265,17 +241,27 @@ const metadata = {
       {
         title: 'Do we own the solution after deployment?',
         description:
-          'Absolutely. We don\'t believe in indefinite SaaS lock-in. We build assets you own. Our Civil Servant AI Academy trains your team to manage and evolve the systems independently.',
+          "Absolutely. We don't believe in indefinite SaaS lock-in. We build assets you own. Our Civil Servant AI Academy trains your team to manage and evolve the systems independently.",
       },
       {
         title: 'What makes your approach suited for the MENA region?',
         description:
-          'We combine US-standard engineering from our Chicago headquarters with native Middle Eastern roots. Our solutions are Arabic-native — we don\'t just translate, we understand cultural context and regional nuance.',
+          "We combine US-standard engineering from our Chicago headquarters with native Middle Eastern roots. Our solutions are Arabic-native — we don't just translate, we understand cultural context and regional nuance.",
       },
     ]}
   />
 
   <!-- CallToAction Widget *********** -->
+
+  <div class="max-w-7xl mx-auto px-4 md:px-6 pb-10 text-center">
+    <a
+      href="/custom-builds"
+      class="inline-flex items-center gap-2 text-default underline underline-offset-4 hover:text-white"
+    >
+      <Icon name="tabler:arrow-left" class="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+      Back to Custom Builds
+    </a>
+  </div>
 
   <CallToAction
     actions={[
@@ -290,10 +276,3 @@ const metadata = {
     subtitle="Move from reactive administration to proactive governance. Contact us for a confidential briefing on how AI can transform your agency's operations."
   />
 </Layout>
-
-<style>
-  :global(.melting-hero-image) {
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-  }
-</style>

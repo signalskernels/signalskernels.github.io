@@ -1,4 +1,6 @@
 ---
+import { Icon } from 'astro-icon/components';
+import KernelScene from '~/components/kernel/KernelScene.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
@@ -6,9 +8,6 @@ import Content from '~/components/widgets/Content.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import securityHero from '~/assets/images/security-hero.png';
-import securityThreats from '~/assets/images/security-threats.png';
-import securityWorkflow from '~/assets/images/security-ai-stack.png';
 
 const metadata = {
   title: 'AI for Security — Effective and Affordable Protection',
@@ -19,19 +18,16 @@ const metadata = {
   <!-- Hero Widget ******************* -->
 
   <Hero
-    tagline="AI for Security"
+    tagline='<a href="/custom-builds" class="underline underline-offset-4 hover:text-white">Custom Builds</a> / AI for Security'
     title="Security Made Effective and Affordable"
     subtitle="AI-driven proactive monitoring with 24/7 oversight and smart alerts focused on critical incidents. Enhance situational awareness and prevent escalation with our intelligent security solutions."
     actions={[
       { variant: 'primary', text: 'Request a Demo', href: '/contact', icon: 'tabler:mail' },
       { text: 'Learn More', href: '#capabilities' },
     ]}
-    image={{
-      src: securityHero,
-      alt: 'Security monitoring systems',
-      class: 'mx-auto rounded-md w-full melting-hero-image',
-    }}
-  />
+  >
+    <KernelScene slot="bg" preset="security" />
+  </Hero>
 
   <!-- Features Widget: Key Capabilities *************** -->
 
@@ -104,10 +100,6 @@ const metadata = {
         description: 'Intelligent intrusion detection with perimeter monitoring and unauthorized access alerts.',
       },
     ]}
-    image={{
-      src: securityThreats,
-      alt: 'Security operations center',
-    }}
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Comprehensive Coverage</h3>
@@ -115,7 +107,7 @@ const metadata = {
     </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gray-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[#0b0f17] border-y border-slate-800"></div>
     </Fragment>
   </Content>
 
@@ -126,29 +118,29 @@ const metadata = {
     items={[
       {
         title: 'Step 1: <span class="font-medium">Deploy Cameras</span>',
-        description: 'Install or integrate with your existing CCTV and sensor infrastructure. Our system works with standard retail cameras — no specialized hardware needed.',
+        description:
+          'Install or integrate with your existing CCTV and sensor infrastructure. Our system works with standard retail cameras — no specialized hardware needed.',
         icon: 'tabler:camera',
       },
       {
         title: 'Step 2: <span class="font-medium">AI Analysis</span>',
-        description: 'Our AI engine continuously analyzes video feeds, detecting objects, people, vehicles, and anomalies in real-time using advanced computer vision models.',
+        description:
+          'Our AI engine continuously analyzes video feeds, detecting objects, people, vehicles, and anomalies in real-time using advanced computer vision models.',
         icon: 'tabler:brain',
       },
       {
         title: 'Step 3: <span class="font-medium">Smart Alerts</span>',
-        description: 'When a threat is detected, smart alerts are sent to security personnel with contextual information, severity classification, and recommended response actions.',
+        description:
+          'When a threat is detected, smart alerts are sent to security personnel with contextual information, severity classification, and recommended response actions.',
         icon: 'tabler:bell',
       },
       {
         title: 'Continuous Protection',
-        description: 'The system learns and adapts over time, continuously improving detection accuracy and reducing false positives.',
+        description:
+          'The system learns and adapts over time, continuously improving detection accuracy and reducing false positives.',
         icon: 'tabler:shield-check',
       },
     ]}
-    image={{
-      src: securityWorkflow,
-      alt: 'Security technology workflow',
-    }}
   />
 
   <!-- FAQs Widget ******************* -->
@@ -183,6 +175,16 @@ const metadata = {
 
   <!-- CallToAction Widget *********** -->
 
+  <div class="max-w-7xl mx-auto px-4 md:px-6 pb-10 text-center">
+    <a
+      href="/custom-builds"
+      class="inline-flex items-center gap-2 text-default underline underline-offset-4 hover:text-white"
+    >
+      <Icon name="tabler:arrow-left" class="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+      Back to Custom Builds
+    </a>
+  </div>
+
   <CallToAction
     actions={[
       {
@@ -196,10 +198,3 @@ const metadata = {
     subtitle="See our AI-powered security system in action. Request a personalized demo to learn how we can enhance your security operations."
   />
 </Layout>
-
-<style>
-  :global(.melting-hero-image) {
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-  }
-</style>

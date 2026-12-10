@@ -1,216 +1,194 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Features2 from '~/components/widgets/Features2.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Steps2 from '~/components/widgets/Steps2.astro';
-import Content from '~/components/widgets/Content.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import KernelScene from '~/components/kernel/KernelScene.astro';
 import Layout from '~/layouts/PageLayout.astro';
-import aboutHero from '~/assets/images/about-hero.png';
-import aboutEssence from '~/assets/images/about-essence-alt.png';
-import aboutMission from '~/assets/images/about-mission.png';
 
 const metadata = {
   title: 'About Us',
+  description:
+    'Signals Kernels AI LLC makes two families of AI products, JADEER AI and one11, and builds custom AI where no product fits.',
 };
+
+const stats = [
+  { n: '13', l: 'AI products & agents' },
+  { n: '35+', l: 'Systems integrated' },
+  { n: '570+', l: 'API endpoints' },
+  { n: '4', l: 'Real-time voice engines' },
+  { n: '3 + 1', l: 'Arabic dialects + English' },
+  { n: '2023', l: 'Founded' },
+];
+
+const families = [
+  {
+    name: 'JADEER AI',
+    href: 'https://jadeerai.com',
+    external: true,
+    blurb:
+      'Arabic-native AI for restaurants and hospitality. Guests order and give feedback by voice; owners ask their numbers in plain words.',
+    items: ['Jawab', 'Sada', 'Talab', 'Ahleen (coming soon)'],
+  },
+  {
+    name: 'one11',
+    href: 'https://one11ai.com',
+    external: true,
+    blurb:
+      'Nine AI agents that answer calls and messages, take requests, book, follow up and brief leaders. It ships as one11, white label, or an AI layer inside your own product.',
+    items: ['As one11', 'White label', 'AI layer'],
+  },
+];
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
-  <Hero
-    tagline="About Us"
-    image={{
-      src: aboutHero,
-      alt: 'Abstract data visualization turning chaos into structure',
-      class: 'mx-auto rounded-md w-full melting-hero-image',
-    }}
-  >
+  <Hero tagline="About Us">
     <Fragment slot="title">
-      Turning Chaos <br class="hidden xl:inline" />
-      <span class="text-accent dark:text-white">into Insight</span>
+      Turning Chaos<br class="hidden xl:inline" /><span class="text-white xl:hidden">&#32;</span><span
+        class="text-white">into Insight</span
+      >
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="font-semibold">We don't rent you software. We build you an asset.</span> Signals | Kernels is a premier AI engineering firm that builds custom, sovereign solutions that you own. We combine deep US technical expertise with native Middle Eastern roots to deliver intelligence that is secure, compliant, and culturally fluent — transforming raw data into coherent, actionable insight.
+      <span class="font-semibold text-white">We do not rent you software. We build you an asset.</span>
+      Signals Kernels AI LLC makes two families of AI products, JADEER AI and one11, and builds custom systems where no product
+      fits. Arabic-native, sovereign, and owned by the people who use it.
     </Fragment>
+
+    <KernelScene slot="bg" preset="about" />
   </Hero>
 
-  <!-- Stats Widget ****************** -->
+  <section class="border-y border-slate-800" aria-label="At a glance">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 py-12">
+      <p class="text-center text-sm font-bold tracking-[0.12em] uppercase text-blue-200">Under the Hood</p>
+      <dl class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-8">
+        {
+          stats.map((s) => (
+            <div class="flex flex-col text-center px-3 lg:border-s lg:border-slate-800 lg:first:border-s-0">
+              <dt class="order-2 mt-2 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-slate-400">
+                {s.l}
+              </dt>
+              <dd class="order-1 text-4xl lg:text-[2.6rem] font-bold tracking-tighter text-white">{s.n}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
 
-  <Stats
-    title="Who We Are"
-    stats={[
-      { title: 'Founded', amount: '2023' },
-      { title: 'Headquarters', amount: 'Chicago' },
-      { title: 'Focus Areas', amount: '4' },
-      { title: 'AI Modalities', amount: '5+' },
-    ]}
-  />
-
-  <!-- Content Widget: Our Essence **************** -->
-
-  <Content
-    isReversed
-    tagline="Our Essence"
-    title="Why 'Signals' and 'Kernels'?"
-    items={[
+  <section class="mx-auto max-w-7xl px-4 md:px-6 py-16 md:py-20" id="products">
+    <div class="text-center mb-10 md:mb-12">
+      <p class="text-base font-bold tracking-wide uppercase text-blue-200">What We Make</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tighter text-white">Two Product Families, and KEEPEM</h2>
+      <p class="mt-4 text-xl text-muted max-w-3xl mx-auto">
+        Each product has its own AI, data and back end. All of them listen to people in their own words, reason over the
+        business's own data, and act.
+      </p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
       {
-        title: 'Signals',
-        description:
-          'The raw information flowing nonstop from countless sources — data streams, text, images, video, audio, and sensor data. Our world is awash in signals that hold the key to insights, innovations, and improved decision-making.',
-      },
-      {
-        title: 'Kernels',
-        description:
-          'In machine learning, kernels transform complex data into spaces where hidden patterns emerge. Similarly, an OS kernel orchestrates all processes. Our solutions serve as the essential kernel of intelligence — enabling efficient learning, growth, and adaptability.',
-      },
-    ]}
-    image={{
-      src: aboutEssence,
-      alt: 'Neural network abstract visualization',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        The Heart of Your Intelligence
-      </h3>
-      We start from the chaotic signals of the world and channel them into a structured intelligence core, much like a kernel
-      that powers every function of an operating system.
-    </Fragment>
+        families.map((f) => (
+          <article class="flex flex-col rounded-lg border border-slate-600 p-6 md:p-8">
+            <h3 class="text-3xl font-bold tracking-tighter text-white">{f.name}</h3>
+            <p class="mt-3 text-muted leading-relaxed">{f.blurb}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {f.items.map((i) => (
+                <li class="rounded-full border border-slate-600 px-3.5 py-1.5 text-sm font-medium text-default">{i}</li>
+              ))}
+            </ul>
+            <a
+              href={f.href}
+              target="_blank"
+              rel="noopener"
+              class="mt-auto pt-6 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4"
+            >
+              Visit {f.href.replace('https://', '')}
+              <span class="sr-only">(opens in a new tab)</span>
+              <Icon name="tabler:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-center text-muted max-w-3xl mx-auto">
+      We also make <a class="text-white underline underline-offset-4" href="/keepem">KEEPEM</a>, for businesses and
+      <a class="text-white underline underline-offset-4" href="/keepem-app">consumers</a>, and we design and build
+      <a class="text-white underline underline-offset-4" href="/custom-builds">custom AI</a> where no product fits.
+    </p>
+  </section>
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gray-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+  <section class="bg-[#0b0f17] border-y border-slate-800">
+    <div class="mx-auto max-w-5xl px-4 md:px-6 py-16 md:py-20">
+      <div class="text-center mb-10">
+        <p class="text-base font-bold tracking-wide uppercase text-blue-200">Our Name</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tighter text-white">Why "Signals" and "Kernels"?</h2>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div>
+          <h3 class="text-2xl font-bold tracking-tighter text-white">Signals</h3>
+          <p class="mt-3 text-muted leading-relaxed">
+            The raw information flowing nonstop from countless sources: data streams, text, images, video, audio and
+            sensor data. Our world is awash in signals that hold the key to insight and better decisions.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold tracking-tighter text-white">Kernels</h3>
+          <p class="mt-3 text-muted leading-relaxed">
+            In machine learning, kernels transform complex data into spaces where hidden patterns emerge. An OS kernel
+            orchestrates every process. Our products are the kernel of intelligence in the business that uses them.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Content Widget: Mission **************** -->
-
-  <Content
-    isAfterContent
-    items={[
-      {
-        title: 'Guiding Through Complexity',
-        description:
-          'We uncover hidden patterns, anticipate needs, and deliver secure, scalable solutions that enable clients to stay one step ahead — confident, informed, and ready for the future.',
-      },
-      {
-        title: 'Empowerment, Not Dependency',
-        description:
-          'We don\'t believe in indefinite SaaS lock-in. Through our Civil Servant AI Academy and training programs, we build internal capacity so your teams manage and evolve the systems we build. We build assets you own.',
-      },
-      {
-        title: 'Arabic-Native, Globally Engineered',
-        description:
-          'Headquartered in Chicago with native Middle Eastern roots, our solutions don\'t just translate — they understand. Arabic-native AI that handles cultural and linguistic nuance, backed by US engineering standards.',
-      },
-    ]}
-    image={{
-      src: aboutMission,
-      alt: 'Global team collaboration map',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Our Mission</h3>
-      To guide organizations through the complexity of modern data landscapes.
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gray-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <!-- Steps2 Widget: Values ****************** -->
-
-  <Steps2
+  <Features2
+    tagline="What Guides Us"
     title="Our Values"
-    subtitle="The principles that drive every solution we build and every partnership we forge."
+    subtitle="The principles behind every product we ship and every system we build."
+    columns={3}
     items={[
-      {
-        title: 'Clarity',
-        description:
-          'Illuminating hidden patterns in messy data so you can see clearly and act decisively.',
-        icon: 'tabler:bulb',
-      },
-      {
-        title: 'Integrity',
-        description:
-          'Ensuring trust, security, and robustness in our solutions — your data deserves the highest standards.',
-        icon: 'tabler:shield-check',
-      },
       {
         title: 'Sovereignty',
         description:
-          'Your data, your infrastructure, your asset. We build solutions you own, deployed on your terms — never locked into subscriptions.',
+          'Your data, your infrastructure, your asset. We build solutions you own, deployed on your terms, never locked into subscriptions.',
         icon: 'tabler:lock',
       },
       {
-        title: 'Ingenuity',
-        description:
-          'Combining cutting-edge research with creative problem-solving for smarter, faster outcomes.',
-        icon: 'tabler:sparkles',
-      },
-    ]}
-  />
-
-  <Steps2
-    isReversed={true}
-    items={[
-      {
-        title: 'Resilience',
-        description:
-          'Building scalable, adaptable systems that evolve with your needs and stand the test of time.',
-        icon: 'tabler:refresh',
+        title: 'Accessibility',
+        description: 'Powerful intelligence that organizations of all sizes can reach and use.',
+        icon: 'tabler:users',
       },
       {
         title: 'Affordability',
-        description:
-          'Offering cost-effective intelligence solutions without compromising quality or innovation.',
+        description: 'Cost-effective intelligence without compromising quality or innovation.',
         icon: 'tabler:coin',
       },
       {
-        title: 'Scalability & Empowerment',
-        description:
-          'Designing solutions that grow with you, empowering confident decision-making at every stage.',
-        icon: 'tabler:trending-up',
+        title: 'Ingenuity',
+        description: 'Cutting-edge research combined with creative problem-solving for smarter, faster outcomes.',
+        icon: 'tabler:sparkles',
       },
-    ]}
-  />
-
-  <!-- Features2 Widget: Location ************** -->
-
-  <Features2
-    title="Our Location"
-    tagline="Find Us"
-    columns={1}
-    items={[
       {
-        title: 'Chicago, IL, USA',
-        description: 'Headquartered in the heart of the Midwest, serving clients worldwide.',
-        icon: 'tabler:map-pin',
+        title: 'Resilience',
+        description: 'Scalable, adaptable systems that evolve with your needs and stand the test of time.',
+        icon: 'tabler:refresh',
       },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
       {
-        variant: 'primary',
-        text: 'Get in Touch',
-        href: '/contact',
-        icon: 'tabler:mail',
+        title: 'Integrity',
+        description: 'Trust, security and robustness in every solution. Your data deserves the highest standards.',
+        icon: 'tabler:shield-check',
       },
     ]}
-    title="Let's Build Something Together"
-    subtitle="Whether you're a small business looking to pilot your first AI solution or a large enterprise seeking custom intelligence systems, we're here to help."
   />
+
+  <section class="mx-auto max-w-4xl px-4 md:px-6 pb-20">
+    <div class="rounded-lg border border-slate-600 px-6 py-12 md:px-10 md:py-14 text-center">
+      <p class="text-base font-bold tracking-wide uppercase text-blue-200">Find Us</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tighter text-white">Headquartered in Chicago, IL, USA</h2>
+      <p class="mt-4 text-xl text-muted max-w-2xl mx-auto">
+        US engineering with native Middle Eastern roots, serving clients worldwide.
+      </p>
+      <a href="/contact" class="btn btn-primary mt-8">Get in Touch</a>
+    </div>
+  </section>
 </Layout>
-
-<style>
-  :global(.melting-hero-image) {
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-  }
-</style>
