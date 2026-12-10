@@ -74,8 +74,8 @@ function nearestEdges(pts: number[][], k: number): Array<[number, number]> {
   return out;
 }
 
-function about(mobile: boolean): Spec {
-  const nC = mobile ? 40 : 100;
+function about(): Spec {
+  const nC = 100;
   const rA = 1.0;
   const rB = 0.8;
   const local: number[][] = [];
@@ -92,7 +92,7 @@ function about(mobile: boolean): Spec {
     nearestEdges(pts, 2).forEach(([a, b]) => edges.push([a + c * nC, b + c * nC]));
     local.push(...pts);
   }
-  const links = mobile ? 10 : 22;
+  const links = 22;
   for (let k = 0; k < links; k++) edges.push([Math.floor(R() * nC), nC + Math.floor(R() * nC)]);
   return {
     n: nC * 2,
@@ -122,8 +122,8 @@ function about(mobile: boolean): Spec {
   };
 }
 
-function customBuilds(mobile: boolean): Spec {
-  const [nx, ny, nz] = mobile ? [5, 4, 3] : [8, 5, 4];
+function customBuilds(): Spec {
+  const [nx, ny, nz] = [8, 5, 4];
   const sp = 0.5;
   const R = rng(11);
   const target: number[][] = [];
@@ -169,9 +169,9 @@ function customBuilds(mobile: boolean): Spec {
   };
 }
 
-function government(mobile: boolean): Spec {
-  const g = mobile ? 8 : 13;
-  const sp = mobile ? 0.5 : 0.36;
+function government(): Spec {
+  const g = 13;
+  const sp = 0.36;
   const R = rng(23);
   const base: number[][] = [];
   const id = (x: number, z: number) => x * g + z;
@@ -202,8 +202,8 @@ function government(mobile: boolean): Spec {
   };
 }
 
-function security(mobile: boolean): Spec {
-  const n = mobile ? 90 : 230;
+function security(): Spec {
+  const n = 230;
   const rad = 1.9;
   const pts: number[][] = [];
   for (let i = 0; i < n; i++) {
@@ -236,8 +236,8 @@ function security(mobile: boolean): Spec {
   };
 }
 
-function education(mobile: boolean, T3: ThreeNS): Spec {
-  const depthMax = mobile ? 5 : 6;
+function education(T3: ThreeNS): Spec {
+  const depthMax = 6;
   const R = rng(31);
   const base: number[][] = [];
   const parent: number[] = [];
@@ -285,18 +285,18 @@ function education(mobile: boolean, T3: ThreeNS): Spec {
   };
 }
 
-function makeSpec(THREE: ThreeNS, preset: KernelPreset, mobile: boolean): Spec {
+function makeSpec(THREE: ThreeNS, preset: KernelPreset): Spec {
   switch (preset) {
     case 'about':
-      return about(mobile);
+      return about();
     case 'custom-builds':
-      return customBuilds(mobile);
+      return customBuilds();
     case 'government':
-      return government(mobile);
+      return government();
     case 'security':
-      return security(mobile);
+      return security();
     case 'education':
-      return education(mobile, THREE);
+      return education(THREE);
   }
 }
 
@@ -314,8 +314,8 @@ function dotTexture(THREE: ThreeNS) {
   return tex;
 }
 
-export function createKernelScene(THREE: ThreeNS, preset: KernelPreset, mobile: boolean): KernelScene {
-  const spec = makeSpec(THREE, preset, mobile);
+export function createKernelScene(THREE: ThreeNS, preset: KernelPreset): KernelScene {
+  const spec = makeSpec(THREE, preset);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
   const group = new THREE.Group();
@@ -333,7 +333,7 @@ export function createKernelScene(THREE: ThreeNS, preset: KernelPreset, mobile: 
   nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodePos, 3));
   nodeGeo.setAttribute('color', new THREE.BufferAttribute(nodeCol, 3));
   const nodeMat = new THREE.PointsMaterial({
-    size: mobile ? 0.085 : 0.06,
+    size: 0.06,
     map: tex,
     vertexColors: true,
     transparent: true,
@@ -368,7 +368,7 @@ export function createKernelScene(THREE: ThreeNS, preset: KernelPreset, mobile: 
     adj[b].push(ei);
   });
   const TRAIL = 5;
-  const S = Math.min(E, mobile ? 14 : 36);
+  const S = Math.min(E, 36);
   const R = rng(99);
   const sig = Array.from({ length: S }, () => ({
     e: Math.floor(R() * E),
@@ -382,7 +382,7 @@ export function createKernelScene(THREE: ThreeNS, preset: KernelPreset, mobile: 
   sigGeo.setAttribute('position', new THREE.BufferAttribute(sigPos, 3));
   sigGeo.setAttribute('color', new THREE.BufferAttribute(sigCol, 3));
   const sigMat = new THREE.PointsMaterial({
-    size: mobile ? 0.16 : 0.12,
+    size: 0.12,
     map: tex,
     vertexColors: true,
     transparent: true,

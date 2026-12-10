@@ -9,9 +9,9 @@ import Steps from '~/components/widgets/Steps.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { Image } from 'astro:assets';
 import lahuImg from '~/assets/images/apps/lahu-qalb.png';
-import quranImg from '~/assets/images/apps/quran-words.png';
+import mufradatImg from '~/assets/images/apps/mufradat.png';
 import zanydoImg from '~/assets/images/apps/zanydo.png';
-import '@fontsource-variable/cairo/wght.css';
+import '@fontsource/cairo/arabic-700.css';
 import Note from '~/components/widgets/Note.astro';
 
 const metadata = {
@@ -35,7 +35,7 @@ const apps = [
     purpose:
       "Learn the most frequent Arabic words with spaced-repetition flash cards, starting with the words of the Qur'an.",
     ai: 'On-device AI listens as learners read and helps them get each word right.',
-    img: quranImg,
+    img: mufradatImg,
     alt: 'Mufradat flash card showing an Arabic word to learn.',
     href: 'https://play.google.com/store/apps/details?id=com.signalskernels.quranwords&hl=en_US',
   },
@@ -226,7 +226,7 @@ const apps = [
       <div class="max-w-3xl mx-auto text-center mb-12">
         <p class="text-sm font-bold tracking-wide uppercase text-[#bfdbfe]">Built by us</p>
         <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white mt-2">AI that stays on the device</h2>
-        <p class="mt-4 text-xl text-[#e5ecf6]/[.8]">
+        <p class="mt-4 text-xl text-[#e5ecf6]/[.66]">
           We build with AI ourselves: three of our own learning apps run AI on the device, so children's voices, photos
           and drawings never leave the phone.
         </p>
@@ -235,7 +235,7 @@ const apps = [
         {
           apps.map((a) => (
             <article class="flex flex-col rounded-lg border border-slate-600 bg-black p-6">
-              <div class="mx-auto w-full max-w-[220px] overflow-hidden rounded-[28px] border-4 border-slate-700 bg-slate-900">
+              <div class="mx-auto w-full max-w-[220px] overflow-hidden rounded-[28px] border-4 border-[#475569] bg-[#0b0f17]">
                 <Image
                   src={a.img}
                   alt={a.alt}
@@ -252,14 +252,14 @@ const apps = [
                 {a.arName && (
                   <>
                     {' | '}
-                    <span lang="ar" dir="rtl" style="font-family: 'Cairo Variable', sans-serif">
+                    <span lang="ar" dir="rtl" style="font-family: 'Cairo', sans-serif">
                       {a.arName}
                     </span>
                   </>
                 )}
               </h3>
-              <p class="mt-2 text-[#e5ecf6]/[.8]">{a.purpose}</p>
-              <p class="mt-3 text-[#e5ecf6]/[.8]">
+              <p class="mt-2 text-[#e5ecf6]/[.66]">{a.purpose}</p>
+              <p class="mt-3 text-[#e5ecf6]/[.66]">
                 <strong class="text-white">AI on device. </strong>
                 {a.ai}
               </p>

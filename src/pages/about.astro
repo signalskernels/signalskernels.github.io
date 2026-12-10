@@ -43,8 +43,9 @@ const families = [
 <Layout metadata={metadata}>
   <Hero tagline="About Us">
     <Fragment slot="title">
-      Turning Chaos <br class="hidden xl:inline" />
-      <span class="text-white">into Insight</span>
+      Turning Chaos<br class="hidden xl:inline" /><span class="text-white xl:hidden">&#32;</span><span
+        class="text-white">into Insight</span
+      >
     </Fragment>
 
     <Fragment slot="subtitle">
@@ -62,11 +63,11 @@ const families = [
       <dl class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-8">
         {
           stats.map((s) => (
-            <div class="flex flex-col text-center px-3 border-s border-slate-800 first:border-s-0">
-              <dd class="order-1 text-4xl lg:text-[2.6rem] font-bold tracking-tighter text-white">{s.n}</dd>
+            <div class="flex flex-col text-center px-3 lg:border-s lg:border-slate-800 lg:first:border-s-0">
               <dt class="order-2 mt-2 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-slate-400">
                 {s.l}
               </dt>
+              <dd class="order-1 text-4xl lg:text-[2.6rem] font-bold tracking-tighter text-white">{s.n}</dd>
             </div>
           ))
         }

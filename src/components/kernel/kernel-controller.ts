@@ -5,18 +5,27 @@ interface Handle {
 }
 const handles = new Map<Element, Handle>();
 
+let webglOk: boolean | undefined;
 function hasWebGL(): boolean {
+  if (webglOk !== undefined) return webglOk;
   try {
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
+    webglOk = !!gl;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
-    return false;
+    webglOk = false;
   }
+  return webglOk;
 }
+
+const mqSmall = window.matchMedia('(max-width: 767px)');
+const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+const allowed = () => !mqSmall.matches && !mqReduce.matches;
 
 function start(el: HTMLElement) {
   const preset = el.dataset.kernelScene as KernelPreset;
-  if (!hasWebGL()) {
+  if (!allowed() || !hasWebGL()) {
     el.dataset.state = 'fallback';
     return;
   }
@@ -37,11 +46,9 @@ function start(el: HTMLElement) {
     loading = true;
     const [THREE, mod] = await Promise.all([import('three'), import('./kernel-scenes')]);
     if (disposed) return;
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: InstanceType<typeof THREE.WebGLRenderer>;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !mobile, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch {
       el.dataset.state = 'fallback';
       return;
@@ -49,7 +56,7 @@ function start(el: HTMLElement) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     el.insertBefore(renderer.domElement, el.firstChild);
-    const ks = mod.createKernelScene(THREE, preset, mobile);
+    const ks = mod.createKernelScene(THREE, preset);
     const fit = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -59,7 +66,6 @@ function start(el: HTMLElement) {
     fit();
     const ro = new ResizeObserver(() => {
       fit();
-      if (reduce) renderer.render(ks.scene, ks.camera);
     });
     ro.observe(el);
     el.dataset.state = 'running';
@@ -73,16 +79,11 @@ function start(el: HTMLElement) {
       renderer.render(ks.scene, ks.camera);
       loop(frame);
     };
-    if (reduce) {
-      ks.update(7, 0.016);
-      renderer.render(ks.scene, ks.camera);
-    } else {
-      resume = () => {
-        last = 0;
-        loop(frame);
-      };
-      resume();
-    }
+    resume = () => {
+      last = 0;
+      loop(frame);
+    };
+    resume();
     cleanup = () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -119,6 +120,7 @@ function start(el: HTMLElement) {
       if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle);
       clearTimeout(idle);
       cleanup?.();
+      delete el.dataset.state;
     },
   });
 }
@@ -136,7 +138,23 @@ function disposeAll() {
   handles.clear();
 }
 
+// Crossing the 768px / reduced-motion line: stop and dispose, or start.
+const sync = () => {
+  disposeAll();
+  init();
+};
+mqSmall.addEventListener('change', sync);
+mqReduce.addEventListener('change', sync);
+
 init();
 document.addEventListener('astro:page-load', init);
 document.addEventListener('astro:before-swap', disposeAll);
-window.addEventListener('pagehide', disposeAll);
+window.addEventListener('pagehide', (e) => {
+  if (!e.persisted) disposeAll();
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) {
+    disposeAll();
+    init();
+  }
+});

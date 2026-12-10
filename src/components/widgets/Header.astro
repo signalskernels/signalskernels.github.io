@@ -50,7 +50,7 @@ const extAttrs = (href?: string) => (isExternal(href) ? { target: '_blank', rel:
   >
     <div class="flex justify-between">
       <a
-        class="flex items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300"
+        class="flex items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdbfe]"
         href={getHomePermalink()}
       >
         <Logo />
@@ -75,6 +75,7 @@ const extAttrs = (href?: string) => (isExternal(href) ? { target: '_blank', rel:
                     type="button"
                     class="nav-link px-3 lg:px-4 py-3 flex items-center whitespace-nowrap"
                     aria-haspopup="true"
+                    aria-expanded="false"
                   >
                     {text} <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ms-0.5 hidden md:inline" />
                   </button>
@@ -133,3 +134,17 @@ const extAttrs = (href?: string) => (isExternal(href) ? { target: '_blank', rel:
     </div>
   </div>
 </header>
+
+<script>
+  const small = window.matchMedia('(max-width: 767px)');
+  document.querySelectorAll<HTMLElement>('header .dropdown').forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('button[aria-haspopup]');
+    if (!btn) return;
+    const update = () =>
+      btn.setAttribute('aria-expanded', String(small.matches || dd.matches(':hover, :focus-within')));
+    ['mouseenter', 'mouseleave', 'focusin', 'click'].forEach((t) => dd.addEventListener(t, update));
+    dd.addEventListener('focusout', () => setTimeout(update, 0));
+    small.addEventListener('change', update);
+    update();
+  });
+</script>

@@ -1,0 +1,20 @@
+---
+// Moved to /custom-builds. A static page keeps the meta refresh and also carries the #fragment over.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to Custom Builds</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://signalskernels.com/custom-builds" />
+    <script is:inline>
+      location.replace('/custom-builds' + location.search + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="0;url=/custom-builds" />
+  </head>
+  <body style="background:#000;color:#e5ecf6;font-family:system-ui,sans-serif">
+    <p>Redirecting to <a href="/custom-builds" style="color:#e5ecf6">Custom Builds</a>.</p>
+  </body>
+</html>
