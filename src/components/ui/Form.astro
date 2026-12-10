@@ -4,7 +4,7 @@ import Button from '~/components/ui/Button.astro';
 
 const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
 
-// Formspree form "signalskernels.com contact" -> contact@signalskernels.com.
+// Formspree form "signalskernels.com contact" delivers to the team inbox.
 // Spam: Formshield + custom reCAPTCHA v2 (secret key lives in Formspree only)
 // + the _gotcha honeypot; submissions are restricted to signalskernels.com.
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgyrnbg';

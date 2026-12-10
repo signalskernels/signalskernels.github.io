@@ -3,7 +3,7 @@
 **Applied AI. Custom Built. Sovereign.**
 
 Chicago, IL, USA | www.signalskernels.com | \+1 (858) 848-0022  
-Contact@signalskernels.com
+[https://signalskernels.com/contact/](https://signalskernels.com/contact/)
 
 ### 
 
@@ -39,4 +39,4 @@ We prioritize responsible AI. We are **GDPR & FERPA compliant**, utilizing autom
 
 **Stop renting. Start owning.**
 
-Contact us: [Contact@signalskernels.com](mailto:Contact@signalskernels.com)
+Contact us: [https://signalskernels.com/contact/](https://signalskernels.com/contact/)
