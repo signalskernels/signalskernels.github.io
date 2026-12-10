@@ -111,9 +111,13 @@ import { Icon } from 'astro-icon/components';
       stop();
     };
 
+    // Bumped on every stop/start, so a start still awaiting the chunk after a stop + restart never mounts a second kernel.
+    let gen = 0;
+
     // Stop the kernel (if any) and show the glow again.
     const stop = () => {
       started = false;
+      gen++;
       canvas?.removeEventListener('webglcontextlost', onLost);
       handle?.dispose();
       handle = undefined;
@@ -123,17 +127,18 @@ import { Icon } from 'astro-icon/components';
     const start = async () => {
       if (started || disposed || !enabled()) return;
       started = true;
+      const my = ++gen;
       try {
         const { mountKernel } = await import('./hero-kernel');
         // The page may have been swapped out, or the viewport changed, while the chunk loaded.
-        if (disposed || !started || !section.isConnected || !enabled()) return;
+        if (my !== gen || disposed || !started || !section.isConnected || !enabled()) return;
         // A disposed renderer leaves its canvas with a lost context, so mount on a fresh one.
         const fresh = canvas!.cloneNode(false) as HTMLCanvasElement;
         canvas!.replaceWith(fresh);
         canvas = fresh;
         canvas.addEventListener('webglcontextlost', onLost);
         const h = await mountKernel(canvas, section);
-        if (disposed || !started || !section.isConnected || !enabled()) {
+        if (my !== gen || disposed || !started || !section.isConnected || !enabled()) {
           h.dispose();
           return;
         }
