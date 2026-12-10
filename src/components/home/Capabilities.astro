@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+import Eyebrow from './Eyebrow.astro';
+
+const caps = [
+  { t: 'Arabic-Native AI', d: 'Built for Arabic dialects and English from day one, not translated after.' },
+  { t: 'Voice & Audio', d: 'Real-time phone and web voice that listens, answers and hands over to a person.' },
+  { t: 'Language & Messages', d: 'Understands requests in chat and messages and turns them into actions.' },
+  { t: 'Analytics You Can Ask', d: 'Plain questions over your own data, with the date window and checks shown.' },
+  { t: 'Sovereignty & Security', d: 'Your data never leaves your perimeter. No SaaS lock-in: you own the asset.' },
+  { t: 'GovTech & Automation', d: 'Agents for municipal and public services, deployed where policy allows.' },
+];
+---
+
+<section id="capabilities" class="scroll-mt-20 border-y border-[#1e293b] bg-[#0b0f17] motion-safe:animate-fade">
+  <div class="mx-auto max-w-[1280px] px-6 py-24">
+    <Eyebrow>Capabilities</Eyebrow>
+    <h2 class="m-0 mt-3 text-center text-[clamp(30px,5vw,40px)] font-bold tracking-[-0.05em] text-white">
+      What Powers Both Products
+    </h2>
+    <div class="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {
+        caps.map((c) => (
+          <div class="flex gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black">
+              <Icon name="tabler:check" class="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="m-0 text-[19px] font-bold text-white">{c.t}</h3>
+              <p class="m-0 mt-1.5 text-base leading-[1.55] text-[rgba(229,236,246,0.66)]">{c.d}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

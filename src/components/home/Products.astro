@@ -1,0 +1,95 @@
+---
+import '@fontsource/cairo/arabic-600.css';
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import jadeerLogo from '~/assets/images/jadeer-logo.png';
+
+const jadeer = [
+  {
+    name: 'Jawab',
+    ar: 'جواب',
+    d: 'Ask your sales and operations questions in Arabic or English and get a checked number back.',
+  },
+  { name: 'Sada', ar: 'صدى', d: 'Guests leave feedback by voice; the venue sees what to fix, branch by branch.' },
+  { name: 'Talab', ar: 'طلب', d: 'Guests order by voice on the phone or the web, straight into the kitchen.' },
+  { name: 'Ahleen', ar: 'أهلين', d: 'Coming soon.' },
+];
+const agents = ['Voice', 'Messages', 'Requests', 'Book', 'Recover', 'Pulse', 'Watch', 'Briefs', 'Insight'];
+const ship = [
+  { t: 'As one11', d: 'Our agents, ready to hire.' },
+  { t: 'White Label', d: 'Under your own brand.' },
+  { t: 'AI Layer', d: 'Inside your own product.' },
+];
+const btn =
+  'self-start rounded-full border border-white/60 px-[22px] py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]';
+---
+
+<section id="products" class="mx-auto max-w-[1280px] scroll-mt-20 px-6 py-24 motion-safe:animate-fade">
+  <Eyebrow>Our Products</Eyebrow>
+  <h2 class="m-0 mt-3 text-center text-[clamp(30px,5vw,40px)] font-bold leading-[1.1] tracking-[-0.05em] text-white">
+    Two Product Families, 14 AI Products
+  </h2>
+  <p class="mx-auto mb-0 mt-4 max-w-[680px] text-center text-[19px] leading-[1.55] text-[rgba(229,236,246,0.66)]">
+    Each app and agent is its own product, with its own AI, data and back end. All of them listen to people in their own
+    words, reason over the business's own data, and act.
+  </p>
+
+  <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <article class="flex flex-col gap-[22px] rounded-lg border border-[#475569] p-6 sm:p-10">
+      <div class="flex items-center gap-3.5">
+        <Image src={jadeerLogo} alt="" width={40} height={45} densities={[1, 2]} class="h-[45px] w-10 object-contain" />
+        <h3 class="m-0 text-[30px] font-bold tracking-[-0.04em] text-white">JADEER AI</h3>
+      </div>
+      <p class="m-0 text-lg leading-[1.55] text-slate-300">
+        Arabic-native AI for restaurants and hospitality. Guests order and give feedback by voice; owners ask their
+        numbers in plain words.
+      </p>
+      <div class="flex flex-col">
+        {
+          jadeer.map((p) => (
+            <div class="flex gap-4 border-t border-[#1e293b] py-3.5">
+              <div class="w-[92px] shrink-0">
+                <div class="font-bold text-white">{p.name}</div>
+                <div lang="ar" class="font-['Cairo',sans-serif] text-sm font-semibold text-slate-400">
+                  {p.ar}
+                </div>
+              </div>
+              <div class="text-[15px] leading-normal text-[rgba(229,236,246,0.75)]">{p.d}</div>
+            </div>
+          ))
+        }
+      </div>
+      <a href="https://jadeerai.com" class:list={['mt-auto', btn]}>Visit jadeerai.com</a>
+    </article>
+
+    <article class="flex flex-col gap-[22px] rounded-lg border border-[#475569] p-6 sm:p-10">
+      <div class="flex flex-wrap items-baseline gap-3.5">
+        <h3 class="m-0 text-[30px] font-extrabold tracking-[-0.04em] text-white">one11</h3>
+        <span class="text-[15px] font-semibold text-slate-400">Listen. Reason. Act.</span>
+      </div>
+      <p class="m-0 text-lg leading-[1.55] text-slate-300">
+        Ten AI agents that answer calls and messages, take requests, book, follow up and brief leaders. Ready to ship to
+        any industry, including government.
+      </p>
+      <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+        {
+          agents.map((a) => (
+            <li class="rounded-full border border-[#475569] px-3.5 py-1.5 text-sm font-medium text-[#e5ecf6]">{a}</li>
+          ))
+        }
+      </ul>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        {
+          ship.map((w) => (
+            <div class="rounded-lg bg-[#1f2937] p-4">
+              <div class="text-[15px] font-bold text-white">{w.t}</div>
+              <div class="mt-1 text-[13px] leading-[1.45] text-[rgba(229,236,246,0.75)]">{w.d}</div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="m-0 text-sm text-slate-400">Channels: phone, web chat, web page and QR.</p>
+      <a href="https://one11ai.com" class:list={['mt-auto', btn]}>Visit one11ai.com</a>
+    </article>
+  </div>
+</section>

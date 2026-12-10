@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import heroImage from '~/assets/images/hero-ai-kernels.png';
+---
+
+<section id="home-hero" aria-label="Intro" class="relative flex min-h-[720px] items-center overflow-hidden">
+  <!-- Fallback and first paint: static image, radially masked, behind the copy -->
+  <div
+    data-hero-fallback
+    class="pointer-events-none absolute inset-y-0 end-0 w-full opacity-30 transition-opacity duration-700 md:w-[65%] md:opacity-100"
+    style="-webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 25%, transparent 72%); mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 25%, transparent 72%);"
+  >
+    <Image
+      src={heroImage}
+      alt=""
+      aria-hidden="true"
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 768px) 65vw, 100vw"
+      loading="eager"
+      class="h-full w-full object-cover"
+    />
+  </div>
+
+  <!-- three.js canvas, mounted by the script below only when it can run -->
+  <div
+    data-hero-stage
+    class="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-700 md:block"
+  >
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 70% 50%, rgba(255,255,255,0.08), transparent 45%);"
+    >
+    </div>
+    <canvas data-hero-canvas aria-hidden="true" class="absolute inset-0 block h-full w-full"></canvas>
+  </div>
+
+  <div class="pointer-events-none relative mx-auto w-full max-w-[1280px] px-6 py-24">
+    <div class="pointer-events-auto max-w-[600px]">
+      <p class="m-0 mb-5 text-sm font-bold uppercase tracking-[0.12em] text-[#bfdbfe]">Applied AI · Built to Own</p>
+      <h1 class="m-0 text-[clamp(44px,6vw,72px)] font-bold leading-none tracking-[-0.05em] text-gray-200">
+        From Raw Signals to the <span class="text-white">Beating Heart</span> of Intelligence
+      </h1>
+      <p class="m-0 mt-6 text-xl leading-[1.55] text-slate-300">
+        We turn messy data, voices and messages into AI that acts. Two product families run on it today: JADEER AI for
+        restaurants and hospitality, and one11 for any front line.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a
+          href="#products"
+          class="inline-flex items-center gap-1.5 rounded-full bg-white px-[26px] py-3.5 font-semibold text-black hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
+        >
+          See Our Products <Icon name="tabler:arrow-right" class="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+        </a>
+        <a
+          href="#contact"
+          class="rounded-full border border-white/60 px-[26px] py-3.5 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
+        >
+          Talk to Our Team
+        </a>
+      </div>
+    </div>
+  </div>
+  <p data-hero-hint hidden class="absolute bottom-5 end-6 m-0 text-xs text-slate-400">
+    Move your pointer: signals flow into the kernel
+  </p>
+</section>
+
+<script>
+  import type { HeroKernelHandle } from './hero-kernel';
+
+  const section = document.getElementById('home-hero');
+  const stage = section?.querySelector<HTMLElement>('[data-hero-stage]');
+  const canvas = section?.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+  const fallback = section?.querySelector<HTMLElement>('[data-hero-fallback]');
+  const hint = section?.querySelector<HTMLElement>('[data-hero-hint]');
+
+  const canRun = () => {
+    if (!section || !stage || !canvas) return false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (!window.matchMedia('(min-width: 768px)').matches) return false;
+    try {
+      const probe = document.createElement('canvas');
+      return !!(probe.getContext('webgl2') || probe.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  };
+
+  if (canRun() && section && stage && canvas) {
+    let handle: HeroKernelHandle | undefined;
+    let started = false;
+    let visible = true;
+
+    const start = async () => {
+      if (started) return;
+      started = true;
+      try {
+        const { mountKernel } = await import('./hero-kernel');
+        handle = await mountKernel(canvas, section);
+        handle.setVisible(visible && !document.hidden);
+        stage.classList.remove('opacity-0');
+        fallback?.classList.add('md:opacity-0');
+        if (hint) hint.hidden = false;
+      } catch {
+        // Keep the static fallback.
+      }
+    };
+
+    const whenIdle = () => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 3000 });
+      else setTimeout(() => void start(), 1200);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started) whenIdle();
+        handle?.setVisible(visible && !document.hidden);
+      },
+      { threshold: 0 }
+    );
+    io.observe(section);
+
+    document.addEventListener('visibilitychange', () => handle?.setVisible(visible && !document.hidden));
+    window.addEventListener('pagehide', () => {
+      io.disconnect();
+      handle?.dispose();
+      handle = undefined;
+    });
+  }
+</script>

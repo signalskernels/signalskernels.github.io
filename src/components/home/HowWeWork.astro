@@ -1,0 +1,28 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+const steps = [
+  { n: 1, t: 'Consult & Discover', d: 'We map the calls, messages and reports your team handles by hand.' },
+  { n: 2, t: 'Pick or Design', d: 'A ready product fits most needs. Where none does, we design one.' },
+  { n: 3, t: 'Build & Optimize', d: 'We connect your data and channels and tune on real traffic.' },
+  { n: 4, t: 'Deploy & Support', d: 'We run it with you, in our cloud or yours.' },
+];
+---
+
+<section id="how" class="mx-auto max-w-[1280px] scroll-mt-20 px-6 py-24 motion-safe:animate-fade">
+  <Eyebrow>How We Work With You</Eyebrow>
+  <h2 class="m-0 mt-3 text-center text-[clamp(30px,5vw,40px)] font-bold tracking-[-0.05em] text-white">
+    Use a Product, or Have One Built
+  </h2>
+  <ol class="m-0 mt-14 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      steps.map((s) => (
+        <li class="border-t-2 border-white pt-5">
+          <div class="text-sm font-bold text-slate-400">Step {s.n}</div>
+          <h3 class="m-0 mt-1.5 text-[21px] font-semibold text-white">{s.t}</h3>
+          <p class="m-0 mt-2 text-base leading-[1.55] text-[rgba(229,236,246,0.66)]">{s.d}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
