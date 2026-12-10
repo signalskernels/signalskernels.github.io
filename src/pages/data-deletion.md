@@ -9,7 +9,7 @@ This page applies to businesses and people who connected a WhatsApp Business Acc
 
 ## How to request deletion
 
-Send the request through our [contact form](https://signalskernels.com/contact/) with the business name, the WhatsApp phone number or account concerned, and the email address we should reply to.
+Send the request through our [contact form](https://signalskernels.com/contact/) with the business name, the WhatsApp phone number or account concerned, and the email address we should reply to. We confirm the request with the business's registered contact before deleting anything.
 
 ## What is deleted
 
@@ -22,7 +22,7 @@ Send the request through our [contact form](https://signalskernels.com/contact/)
 
 ## Timeline
 
-We confirm the request and complete the deletion within **30 days**.
+We confirm the request and complete the deletion within **30 days** of that confirmation.
 
 ## Disconnect it yourself
 

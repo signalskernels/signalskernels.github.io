@@ -9,7 +9,7 @@ You can have your **Nucleus Islam** account and all data associated with it perm
 
 ## How to request deletion
 
-Send the request through our [contact form](https://signalskernels.com/contact/) and enter the email address the account was created with, with the message "Delete my Nucleus Islam account." Matching the account's own address is how we verify the request; no other proof is needed.
+Send the request through our [contact form](https://signalskernels.com/contact/) and enter the email address the account was created with, with the message "Delete my Nucleus Islam account." We then email that address to confirm, and delete the account only after you reply from it. No other proof is needed.
 
 ## What is deleted
 
@@ -17,7 +17,7 @@ Send the request through our [contact form](https://signalskernels.com/contact/)
 - All learning progress stored under your account — completed stations and checkpoint records.
 - Any support correspondence associated with the request, after it is resolved.
 
-Deletion is completed within **30 days** and confirmed by reply. It is permanent: your progress cannot be restored afterwards.
+Deletion is completed within **30 days** of your confirmation reply and confirmed by reply. It is permanent: your progress cannot be restored afterwards.
 
 ## What is not on our servers
 
@@ -25,6 +25,6 @@ Private lesson notes and bookmarks are stored only on your device and are remove
 
 ## Partial deletion
 
-If you want your learning progress reset but the account kept, say so in the email and we will clear the progress only.
+If you want your learning progress reset but the account kept, say so in your message and we will clear the progress only.
 
 The full picture of what the app stores and why is in the [Nucleus Islam Privacy Policy](/nucleus-islam-privacy/).
