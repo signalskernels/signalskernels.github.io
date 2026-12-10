@@ -30,6 +30,10 @@ export const headerData = {
           text: 'KEEPEM for Consumers',
           href: getPermalink('/keepem-app'),
         },
+        {
+          text: 'JADEER AI',
+          href: 'https://jadeerai.com',
+        },
       ],
     },
     {
@@ -63,6 +67,7 @@ export const footerData = {
       links: [
         { text: 'KEEPEM for B2B', href: getPermalink('/keepem') },
         { text: 'KEEPEM for Consumers', href: getPermalink('/keepem-app') },
+        { text: 'JADEER AI', href: 'https://jadeerai.com' },
       ],
     },
     {
@@ -87,11 +92,13 @@ export const footerData = {
   secondaryLinks: [
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Data Deletion', href: getPermalink('/data-deletion') },
   ],
   socialLinks: [
     { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/company/signals-kernels' },
   ],
   footNote: `
-    Copyright © 2025 Signals | Kernels LLC. All rights reserved.
+    © 2026 Signals Kernels AI LLC. All rights reserved.<br />
+    <a class="text-muted underline dark:text-gray-400" href="https://jadeerai.com">JADEER AI</a> is a product of Signals Kernels AI LLC.
   `,
 };
