@@ -50,9 +50,6 @@ import { Icon } from 'astro-icon/components';
       </div>
     </div>
   </div>
-  <p data-hero-hint hidden aria-hidden="true" class="absolute bottom-5 end-6 m-0 text-xs text-slate-400">
-    Move your pointer: signals flow into the kernel
-  </p>
 </section>
 
 <script>
@@ -65,7 +62,6 @@ import { Icon } from 'astro-icon/components';
     if (!section || section.dataset.heroInit === '1') return;
     const stage = section.querySelector<HTMLElement>('[data-hero-stage]');
     const fallback = section.querySelector<HTMLElement>('[data-hero-fallback]');
-    const hint = section.querySelector<HTMLElement>('[data-hero-hint]');
     let canvas = section.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
     if (!stage || !canvas) return;
     section.dataset.heroInit = '1';
@@ -96,12 +92,10 @@ import { Icon } from 'astro-icon/components';
     const showFallback = () => {
       fallback?.classList.replace('opacity-0', 'opacity-100');
       stage.classList.replace('opacity-100', 'opacity-0');
-      if (hint) hint.hidden = true;
     };
     const showStage = () => {
       stage.classList.replace('opacity-0', 'opacity-100');
       fallback?.classList.replace('opacity-100', 'opacity-0');
-      if (hint) hint.hidden = false;
     };
 
     const onLost = (e: Event) => {
