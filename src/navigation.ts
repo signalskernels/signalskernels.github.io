@@ -1,91 +1,38 @@
 import { getPermalink } from './utils/permalinks';
 
+const products = [
+  { text: 'JADEER AI', href: 'https://jadeerai.com' },
+  { text: 'one11', href: 'https://one11ai.com' },
+  { text: 'KEEPEM for B2B', href: getPermalink('/keepem') },
+  { text: 'KEEPEM for Consumers', href: getPermalink('/keepem-app') },
+];
+
+const customBuilds = [
+  { text: 'Overview', href: getPermalink('/custom-builds') },
+  { text: 'Government', href: getPermalink('/ai-for-government') },
+  { text: 'Security', href: getPermalink('/ai-for-security') },
+  { text: 'Education', href: getPermalink('/ai-for-education') },
+];
+
 export const headerData = {
   links: [
-    {
-      text: 'Focus Areas',
-      links: [
-        {
-          text: 'AI for Government',
-          href: getPermalink('/ai-for-government'),
-        },
-        {
-          text: 'AI for Security',
-          href: getPermalink('/ai-for-security'),
-        },
-        {
-          text: 'AI for Education',
-          href: getPermalink('/ai-for-education'),
-        },
-      ],
-    },
-    {
-      text: 'Products',
-      links: [
-        {
-          text: 'KEEPEM for B2B',
-          href: getPermalink('/keepem'),
-        },
-        {
-          text: 'KEEPEM for Consumers',
-          href: getPermalink('/keepem-app'),
-        },
-        {
-          text: 'JADEER AI',
-          href: 'https://jadeerai.com',
-        },
-      ],
-    },
-    {
-      text: 'Services',
-      href: getPermalink('/services'),
-    },
-    {
-      text: 'About',
-      href: getPermalink('/about'),
-    },
-    {
-      text: 'Contact',
-      href: getPermalink('/contact'),
-    },
+    { text: 'Products', links: products },
+    { text: 'Custom Builds', links: customBuilds },
+    { text: 'About', href: getPermalink('/about') },
+    { text: 'Contact', href: getPermalink('/contact') },
   ],
   actions: [{ text: 'Get in Touch', href: getPermalink('/contact') }],
 };
 
 export const footerData = {
   links: [
-    {
-      title: 'Focus Areas',
-      links: [
-        { text: 'AI for Government', href: getPermalink('/ai-for-government') },
-        { text: 'AI for Security', href: getPermalink('/ai-for-security') },
-        { text: 'AI for Education', href: getPermalink('/ai-for-education') },
-      ],
-    },
-    {
-      title: 'Products',
-      links: [
-        { text: 'KEEPEM for B2B', href: getPermalink('/keepem') },
-        { text: 'KEEPEM for Consumers', href: getPermalink('/keepem-app') },
-        { text: 'JADEER AI', href: 'https://jadeerai.com' },
-      ],
-    },
+    { title: 'Products', links: products },
+    { title: 'Custom Builds', links: customBuilds },
     {
       title: 'Company',
       links: [
-        { text: 'About Us', href: getPermalink('/about') },
-        { text: 'Services', href: getPermalink('/services') },
+        { text: 'About', href: getPermalink('/about') },
         { text: 'Contact', href: getPermalink('/contact') },
-      ],
-    },
-    {
-      title: 'Capabilities',
-      links: [
-        { text: 'GovTech & Process Automation', href: getPermalink('/ai-for-government') },
-        { text: 'NLP Solutions', href: getPermalink('/services') },
-        { text: 'Computer Vision', href: getPermalink('/services') },
-        { text: 'Audio & Multimodal', href: getPermalink('/services') },
-        { text: 'AI & ML Applications', href: getPermalink('/services') },
       ],
     },
   ],

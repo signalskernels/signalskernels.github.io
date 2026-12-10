@@ -17,6 +17,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: 'https://signalskernels.com',
   output: 'static',
+  redirects: {
+    '/services': '/custom-builds',
+  },
 
   integrations: [
     tailwind({
