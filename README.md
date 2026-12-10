@@ -30,8 +30,8 @@ Every push to `main` builds and publishes the site with GitHub Pages
 
 ## Contact form
 
-`src/components/ui/Form.astro` posts to Formspree form `xbgyrnbg`, which emails
-contact@signalskernels.com. Spam is blocked with a reCAPTCHA v2 checkbox and a
+`src/components/ui/Form.astro` posts to Formspree form `xbgyrnbg`, which delivers
+submissions to the team inbox. Spam is blocked with a reCAPTCHA v2 checkbox and a
 honeypot field. The reCAPTCHA secret key lives only in Formspree's form
 settings, never in this repo.
 
