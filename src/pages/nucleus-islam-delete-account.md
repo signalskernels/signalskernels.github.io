@@ -17,7 +17,7 @@ Send the request through our [contact form](https://signalskernels.com/contact/)
 - All learning progress stored under your account — completed stations and checkpoint records.
 - Any support correspondence associated with the request, after it is resolved.
 
-Deletion is completed within **30 days** of your confirmation reply and confirmed by reply. It is permanent: your progress cannot be restored afterwards.
+Deletion is completed within **30 days** of your reply, and we email you when it is done. It is permanent: your progress cannot be restored afterwards.
 
 ## What is not on our servers
 
@@ -25,6 +25,6 @@ Private lesson notes and bookmarks are stored only on your device and are remove
 
 ## Partial deletion
 
-If you want your learning progress reset but the account kept, say so in your message and we will clear the progress only.
+If you want your learning progress reset but the account kept, say so in your message and we will clear the progress only, after the same confirmation.
 
 The full picture of what the app stores and why is in the [Nucleus Islam Privacy Policy](/nucleus-islam-privacy/).
