@@ -60,8 +60,8 @@ content. It does not connect to Google Play's payment service and never asks for
 payment details.
 
 Earlier versions offered a subscription and saved a signed access receipt
-on the phone. This version neither reads nor sends that receipt. Uninstalling
-the app removes it.
+on the phone. This version neither reads nor sends that receipt, and deletes it
+when the app starts.
 
 ## 4. Picture-model downloads and network controls
 
@@ -123,13 +123,14 @@ and we will investigate and delete information under our control.
 
 ## 7. Permissions
 
-| Permission                     | Purpose                                                            |
-| ------------------------------ | ------------------------------------------------------------------ |
-| Camera                         | Capture the single frame used for a camera-game round              |
-| Microphone (Android)           | Hear one word at a time in Say it, only after a parent turns it on |
-| Internet                       | Parent-started model downloads                                     |
-| Keep the phone awake (Android) | Developer checks only; a store build never uses it                 |
-| App-private storage            | Local settings, game progress and models                           |
+| Permission                                              | Purpose                                                             |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| Camera                                                  | Capture the single frame used for a camera-game round               |
+| Microphone (Android)                                    | Hear one word at a time in Say it, only after a parent turns it on  |
+| Internet                                                | Parent-started model downloads                                      |
+| See whether the phone is online (Android)               | Parent-started model downloads                                      |
+| Keep the phone awake, and run after a restart (Android) | Part of the download library, to finish a download a parent started |
+| App-private storage                                     | Local settings, game progress and models                            |
 
 Zanydo does not run a foreground service to keep its AI model loaded in the
 background. Android can reclaim the cached app process. When you return, a
