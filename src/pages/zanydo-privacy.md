@@ -3,12 +3,12 @@ title: 'Privacy Policy — Zanydo'
 layout: '~/layouts/PrivacyLayout.astro'
 ---
 
-**Effective date:** 10 December 2026
+**Effective date:** 1 January 2027
 
 Zanydo is an English learning game for children aged 4–9, published by
 **Signals Kernels AI LLC**. Your child's pictures, drawings and game progress
-stay on the device. A parent uses Google Play to buy a subscription. This policy
-explains local gameplay, parent-started downloads and subscription verification.
+stay on the device. The app is free. This policy explains local gameplay and
+parent-started downloads.
 
 ## 1. The short version
 
@@ -17,79 +17,58 @@ explains local gameplay, parent-started downloads and subscription verification.
 - There are no ads, analytics, tracking SDKs, chat or Zanydo child accounts.
 - Camera images and drawings are checked on the phone and discarded. They are
   never uploaded or saved to the photo gallery.
-- An annual Google Play subscription is required to play. Buying, restoring or
-  refreshing access requires a parent's action and an internet connection.
-- A parent also downloads a picture-checking model once. Games and speech then
-  work offline for the subscription term that has been verified on the device.
-- Subscription verification sends purchase metadata, never child content.
-  Google handles payment information; Zanydo does not receive card details.
+- Say it, on Android, is the only game that uses the microphone. It stays off
+  until a parent turns it on. Your child's voice is checked on the phone and
+  discarded. It is never saved, uploaded or used to recognize who is speaking.
+- Every game is free. There is nothing to buy in the app.
+- A parent downloads a picture-checking model once. Every game then works
+  offline. Snack Snake, Trace it, Puzzle it, Say it and all speech work without
+  the download.
 
 ## 2. Local gameplay and children's information
 
-Search & Discover and Act It Out use the camera to capture a single frame. The
+Find it and Act it use the camera to capture a single frame. The
 app resizes the image, checks it with a model running inside the phone, and
 discards it. The temporary capture file is deleted after it is read; the
 in-memory image is released when the round ends.
 
-Draw & Color and Count & Write render a drawing to an image in memory, check it
+Draw it and Count it render a drawing to an image in memory, check it
 on the device, and discard it. Snack Snake's collection rules run locally and
-use no camera or drawing capture. The app does not record audio or request
-microphone access. Speech is generated locally from instructions and feedback,
-including what the picture model thinks it sees.
+use no camera or drawing capture. Trace it and Puzzle it also run on the phone
+and use no camera; a traced line is checked as the finger moves and is not saved. Zany's voice is a set of recordings inside the
+app, including the lines for what the picture model thinks it sees.
 
-We do not collect, upload or use your child's pictures, drawings, game progress,
-name, age, birthday, gender, location or contacts. No advertising identifiers,
+Say it asks a child to repeat a word. Its microphone is off until a parent
+passes the parental gate, turns it on and accepts the phone's own permission
+question. It then opens only after a tap on the microphone button and closes
+once the word ends, after a few seconds of silence, or when the round or the
+app is left. The sound stays in memory while a small speech model inside the app
+compares it with the word on the screen, and is then discarded. No recording,
+voiceprint or text of what was said is stored or sent. The app keeps only the
+result of the round, as in every other game. A parent can turn the microphone
+off again in the parent area or in the phone's settings.
+
+We do not collect, upload or use your child's voice, pictures, drawings, game
+progress, name, age, birthday, gender, location or contacts. No advertising identifiers,
 usage analytics or crash-reporting SDKs are included. There is no child profile,
 public sharing, chat or Zanydo sign-up. Models are not trained on child content.
 
-## 3. Subscriptions and parent-only verification
+## 3. No purchases
 
-All game tracks require a valid annual Google Play subscription. Eligible
-accounts may receive a first-year offer. The parent screen and Google Play
-checkout show the available local price, introductory period, renewal price
-and auto-renewal terms. Prices and offer eligibility can vary by region and
-Google Play account. Google Play handles payment, subscriptions, cancellation,
-transaction records and its own account information under Google's policies.
+Every game is free. The app has no subscription, in-app purchase or paid
+content. It does not connect to Google Play's payment service and never asks for
+payment details.
 
-When a parent buys, restores or refreshes access:
-
-1. The app asks Google Play for the subscription purchase.
-2. It sends the purchase token (or a signed receipt with an encrypted purchase
-   proof when refreshing saved access), app package name and product ID to
-   our verification service hosted on Google Cloud.
-3. The service asks the Google Play Developer API whether the purchase is valid,
-   checks its paid expiry and acknowledges a newly verified purchase.
-4. The service returns a signed receipt with an encrypted purchase proof. The
-   app stores it locally and checks
-   its signature and expiry before allowing games to open.
-
-A purchase token identifies a Google Play transaction. It is used only for
-verification and acknowledgement. Our service does not create a child account,
-store purchase tokens in a database or deliberately include them in application
-logs. It receives no pictures, drawings, game progress, microphone recordings
-or child profile information. Google Cloud receives ordinary network and
-hosting metadata, including IP address, request time, endpoint and status;
-provider service logs may retain that metadata. Google Play and Google Cloud
-process information under their own privacy and service policies.
-
-There is no automatic subscription verification request during gameplay or
-startup. A verified receipt permits offline play until the paid access expires.
-A parent must connect and use Restore purchases to verify a renewed term or a
-purchase on another installation. Cancellation normally leaves access through
-the already paid term. A refund, revocation or other status change can be
-reflected when a parent checks online; it cannot be detected instantly while
-the device is offline. A pending or unverified payment does not grant access.
-
-A parent can open Manage subscription to cancel or manage renewal through
-Google Play. The app does not receive credit card or bank details. Google
-maintains payment and transaction records independently of app uninstallation.
+Earlier versions offered a subscription and saved a signed access receipt
+on the phone. This version neither reads nor sends that receipt, and deletes it
+when the app starts.
 
 ## 4. Picture-model downloads and network controls
 
 The open-source picture-checking model runs entirely on the device and is
-credited with its license on the parent Licenses page. Its file is roughly
-1.3–3.2 GB depending on the option selected, so a parent downloads it once.
-Selecting a model does not start a download.
+credited with its license on the parent Licenses page. Its file is about
+1.7 GB, and a parent downloads it once. Nothing downloads until a parent taps
+Download.
 
 When a parent taps Download now behind the parental gate, the app fetches the
 file only from Hugging Face's public content delivery network. Hugging Face,
@@ -100,17 +79,16 @@ in app-private storage. The connection closes on completion, pause, cancellation
 or failure; bounded retries remain part of the parent-started download.
 
 Games and speech make no network requests. Zanydo's Dart HTTP policy blocks
-requests outside a parent-started model download or the fixed subscription
-verification endpoint. Native Google Play billing connects only for explicit
-parent billing actions. This app policy is not an operating-system firewall.
+requests outside a parent-started model download. This app policy is not an
+operating-system firewall.
 
-After subscription and model setup, a parent can play with Airplane mode on
+After model setup, a parent can play with Airplane mode on
 and Wi-Fi off, or restrict network access in phone settings where supported.
 Android's Internet permission cannot be revoked by the app. Some phones offer
 separate per-app Wi-Fi and mobile-data switches; background-data restrictions
 alone do not block all traffic. On iPhone, disabling cellular access still
-allows Wi-Fi. Enable connectivity again for an intentional model download,
-purchase, restore or renewal refresh. The app cannot verify phone restrictions.
+allows Wi-Fi. Enable connectivity again for an intentional model download. The
+app cannot verify phone restrictions.
 
 Hugging Face's privacy policy governs its request logs; we do not receive those
 logs. The app includes this policy for offline reading. A parent may also open
@@ -118,27 +96,24 @@ logs. The app includes this policy for offline reading. A parent may also open
 website hosting providers receive ordinary website request metadata. That
 browser action does not send child content or progress from Zanydo.
 
+On Android, a parent may also open Zanydo's Google Play page from the parent
+area. Google handles that visit and any review under its own privacy policy.
+Zanydo does not send child content or progress with it.
+
 ## 5. What is stored on the phone
 
-| Data | Purpose |
-|---|---|
-| Household settings | Starting level, session choices, timer preference and setup state |
-| Game progress | Levels, stars, mosaic tiles, recent sessions and recent challenge IDs |
-| Model choice and files | Downloaded picture models, bundled speech model and local cache, processing preference |
-| Signed subscription receipt and time checkpoint | Verify the paid term locally and prevent ordinary clock rollback from extending it |
+| Data               | Purpose                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Household settings | Starting level, session choices, timer, microphone, sound, voice and vibration preferences, chosen look, snake color and pattern, and setup state |
+| Game progress      | Levels, stars, mosaic tiles, recent sessions and recent challenge IDs                                                                             |
+| Picture model file | The downloaded picture model and processing preference                                                                                            |
 
 These items are stored in app-private storage. Uninstalling removes local app
-data. The saved receipt contains an encrypted purchase proof; the app cannot decrypt
-it. No raw purchase token is kept in the app's subscription receipt store.
-Google Play may retain purchases so a parent can restore them later. Generated
-speech may be reused in memory while the app runs; it is never sent to a speech
-service. A parent can erase game progress or run setup again in the parent area.
-These actions do not cancel a Google Play subscription.
+data. The app sends nothing to a speech service. A parent can erase game progress or run setup again in the parent area.
 
 ## 6. Children's privacy and the parental gate
 
-Parent-only purchases, subscription management, model downloads, external links
-and sensitive settings are protected by an adult-level arithmetic gate. There
+Model downloads, external links and sensitive settings are protected by an adult-level arithmetic gate. There
 are no links to websites, app stores, social media or email in child gameplay.
 We do not enable children to make personal information publicly available and
 do not use their information for advertising or profiling.
@@ -148,19 +123,20 @@ and we will investigate and delete information under our control.
 
 ## 7. Permissions
 
-| Permission | Purpose |
-|---|---|
-| Camera | Capture the single frame used for a camera-game round |
-| Internet | Parent-started model downloads and purchase verification |
-| Google Play Billing | Parent-only subscription checkout, restore and management |
-| App-private storage | Local settings, game progress, models and signed access receipt |
+| Permission                                              | Purpose                                                             |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| Camera                                                  | Capture the single frame used for a camera-game round               |
+| Microphone (Android)                                    | Hear one word at a time in Say it, only after a parent turns it on  |
+| Internet                                                | Parent-started model downloads                                      |
+| See whether the phone is online (Android)               | Parent-started model downloads                                      |
+| Keep the phone awake, and run after a restart (Android) | Part of the download library, to finish a download a parent started |
+| App-private storage                                     | Local settings, game progress and models                            |
 
 Zanydo does not run a foreground service to keep its AI model loaded in the
 background. Android can reclaim the cached app process. When you return, a
 model that was released reloads from its saved file without another download.
-Losing subscription access unloads the model.
 
-The app does not request photo-library, contacts, location, microphone,
+The app does not request photo-library, contacts, location,
 advertising-identifier or notification permission.
 
 ## 8. Policy changes
